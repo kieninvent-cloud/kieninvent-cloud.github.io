@@ -537,13 +537,13 @@
 
   async function importEsptoolJs() {
     try {
-      return await import("https://esm.sh/esptool-js@0.6.1");
+      return await import("https://cdn.jsdelivr.net/npm/esptool-js@0.6.1/bundle.js");
     } catch (primaryErr) {
       appendFlashLog(
-        `[CDN] Tải esptool-js từ esm.sh thất bại (${primaryErr.message}), thử jsDelivr...`,
+        `[CDN] Tải esptool-js từ jsDelivr thất bại (${primaryErr.message}), thử unpkg...`,
         "line-warn"
       );
-      return await import("https://cdn.jsdelivr.net/npm/esptool-js@0.6.1/+esm");
+      return await import("https://unpkg.com/esptool-js@0.6.1/bundle.js");
     }
   }
 
