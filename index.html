@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XiaoZhi ESP32-S3 — Cổng Khách Hàng &amp; Hậu Mãi | Kiên Invent</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Crect x='14' y='20' width='14' height='22' rx='5' fill='%2338bdf8'/%3E%3Crect x='36' y='20' width='14' height='22' rx='5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-brand">
+        <h1>🤖 XiaoZhi ESP32-S3 — Cổng Khách Hàng &amp; Hậu Mãi</h1>
+        <p>Kiên Invent (@kien.invent) • Robot AI Tự Hành 2WD • Kích hoạt MCP 0đ • Web Flasher • Chẩn đoán Serial • Kho Mắt OLED</p>
+      </div>
+      <div class="hero-badges">
+        <span id="serialSupportBadge" class="badge neutral">Kiểm tra Web Serial...</span>
+        <span id="heroHubBadge" class="badge neutral"><span class="dot off"></span>MCP Hub: Chờ kiểm tra</span>
+        <span class="badge">Wake Word: "Hi Lily"</span>
+      </div>
+    </header>
+
+    <!-- 5-TAB NAVIGATION -->
+    <nav class="tabs" role="tablist" aria-label="Chức năng chính">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="guide">📘 Hướng dẫn</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">☁️ Kích hoạt MCP</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flasher">⚡ Nạp Firmware</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="monitor">🩺 Chẩn đoán Serial</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="studio">👀 Kho Mắt &amp; Biểu cảm</button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: HƯỚNG DẪN SỬ DỤNG & LẤY TOKEN MCP (F12)           -->
+    <!-- ========================================================= -->
+    <section id="tab-guide" class="panel active" role="tabpanel">
+      <div class="card">
+        <h2>
+          <span>📘 Hướng Dẫn Khởi Động Nhanh &amp; Thiết Lập Ban Đầu</span>
+          <span class="badge ok">Không mất phí duy trì hàng tháng</span>
+        </h2>
+        <p class="muted">
+          Tài liệu chuẩn cho <b>Robot AI Tự Hành XiaoZhi ESP32-S3 (N16R8)</b>. Toàn bộ dịch vụ đám mây chạy trên hạ tầng <code>xiaozhi.me</code> + Cloud MCP Hub miễn phí.
+        </p>
+
+        <div class="grid2" style="margin-top: 14px;">
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h3>Mở hộp &amp; Kết nối Wi-Fi lần đầu</h3>
+            </div>
+            <ul class="guide-list">
+              <li>Cấp nguồn qua cổng <b>Type-C (5V 2A)</b> hoặc pin Lithium <b>18350</b> tích hợp.</li>
+              <li>Khi chưa có Wi-Fi (hoặc quá 60 giây không kết nối được / bấm nút <code>BOOT</code> <code>GPIO 0</code> lúc mới khởi động), robot tự phát Wi-Fi cấu hình tên <code>Xiaozhi-XXXX</code>.</li>
+              <li>Dùng điện thoại/laptop bắt Wi-Fi <code>Xiaozhi-XXXX</code>, sau đó mở trình duyệt vào <code>http://192.168.4.1</code> để chọn Wi-Fi nhà và nhập mật khẩu.</li>
+              <li>Sau khi vào mạng, gọi đánh thức bằng từ khóa: <code>"Hi Lily"</code> (hoặc chạm cảm ứng <code>TTP223</code>).</li>
+            </ul>
+          </div>
+
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h3>Cử chỉ cảm ứng TTP223 (GPIO 17) &amp; Nút BOOT</h3>
+            </div>
+            <ul class="guide-list">
+              <li><b>1 chạm nhanh (&lt; 0.5 giây)</b>: Bật/Tắt hội thoại liên tục; đồng thời tự động tắt mã QR nếu đang hiện, dừng nhạc ZingMP3, tắt tự hành hoặc tắt chuông báo thức.</li>
+              <li><b>Nhấn giữ (≥ 500ms)</b>: Chế độ <i>Push-to-Talk</i> (giữ để nói, thả tay ra để robot gửi câu hỏi).</li>
+              <li><b>3 chạm liên tiếp</b>: Bật/Tắt nhanh chế độ <b>Robot Tự Hành</b> tránh vật cản &amp; chống rơi mép bàn bằng cảm biến Laser <code>VL53L0X</code> (góc nghiêng 45°).</li>
+              <li><b>Nút BOOT (GPIO 0)</b> trên mạch ESP32-S3: Tắt mã QR (nếu đang hiện) hoặc Bật/Tắt hội thoại.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top: 14px;">
+          <b>⚠️ Lưu ý tương thích chân OLED SCL (GPIO 8 vs GPIO 46):</b>
+          <ul class="guide-list" style="margin-top: 6px;">
+            <li><b>Firmware mới (mặc định)</b> sử dụng <code>OLED SCL = GPIO 8</code> để loại bỏ hoàn toàn lỗi <code>Wrong boot mode (0x24)</code> khi cắm cáp USB nạp code.</li>
+            <li><b>Với mạch đời cũ đấu dây OLED SCL ở GPIO 46</b>: Sau khi nạp firmware mới và kết nối Wi-Fi xong, bạn mở Web điều khiển nội bộ của robot (<code>http://robot.local</code> hoặc IP hiện trên màn hình OLED khi nói <i>"Mở mã QR"</i>) → vào Tab 5 <b><code>⚙️ Chân GPIO</code></b> → đổi <code>OLED SCL</code> từ <code>8</code> về <code>46</code> → bấm <b>Lưu GPIO &amp; Khởi Động Lại</b>.</li>
+            <li>Nếu khi nạp qua USB trên mạch cũ gặp lỗi <code>Wrong boot mode (0x24)</code>: hãy giữ nút <code>BOOT</code> + bấm <code>RST</code> (hoặc rút tạm dây <code>SCL</code> ở chân 46 / nối tạm <code>46-GND</code> khi nạp, rồi tháo dây nối tạm ngay khi nạp xong).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🔗 Hướng Dẫn Lấy Link MCP Token Trên xiaozhi.me</span>
+          <button type="button" class="btn sm primary" id="btnGoMcpTab">Chuyển sang Tab Kích hoạt MCP →</button>
+        </h2>
+        <div class="grid3" style="margin-top: 10px;">
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h3>Thêm thiết bị trên xiaozhi.me</h3>
+            </div>
+            <p class="muted small">
+              Đăng nhập tài khoản tại <code>xiaozhi.me</code> → vào mục <b>Thiết bị (Devices)</b> → bấm <b>Thêm thiết bị</b> → nhập <b>mã xác thực 6 số</b> mà robot đọc ra loa / hiển thị trên OLED lần đầu kết nối.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h3>Sao chép Điểm cuối MCP</h3>
+            </div>
+            <p class="muted small">
+              Trong phần cấu hình thiết bị vừa thêm trên <code>xiaozhi.me</code>, mở mục <b>Điểm cuối MCP (MCP Endpoint)</b> → sao chép toàn bộ đường dẫn dạng:
+              <br /><code>wss://api.xiaozhi.me/mcp/?token=...</code>
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-head">
+              <span class="step-num">3</span>
+              <h3>Gửi kích hoạt qua Tab 2</h3>
+            </div>
+            <p class="muted small">
+              Mở Tab <b>☁️ Kích hoạt MCP</b> trên cổng này → nhập tên khách hàng / biệt danh robot → dán URL <code>wss://api.xiaozhi.me/mcp/?token=...</code> → bấm <b>Gửi yêu cầu kích hoạt</b> để chủ shop duyệt kết nối 20+ công cụ Việt Nam.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>🧩 Danh Mục Phần Cứng Chính Thức (Hardware BOM)</span></h2>
+        <p class="muted small">Thông số phần cứng thực tế của phiên bản Robot AI Tự Hành XiaoZhi ESP32-S3 (Kiên Invent):</p>
+        <div class="table-wrap">
+          <table class="bom-table">
+            <thead>
+              <tr>
+                <th>Khối chức năng</th>
+                <th>Linh kiện chính xác</th>
+                <th>Chân GPIO / Giao tiếp mặc định</th>
+                <th>Ghi chú kỹ thuật</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vi điều khiển trung tâm</td>
+                <td><b>ESP32-S3-DevKitC-1 (N16R8)</b></td>
+                <td>USB Serial (CH343 / Native), RGB <code>GPIO 48</code>, BOOT <code>GPIO 0</code></td>
+                <td>Dual-core 240MHz, 16MB Quad Flash, 8MB Octal PSRAM</td>
+              </tr>
+              <tr>
+                <td>Micro thu âm</td>
+                <td><b>MEMS I2S INMP441</b></td>
+                <td><code>WS=4</code>, <code>SCK=5</code>, <code>SD=6</code></td>
+                <td>Bắt buộc cấp <b>3.3V</b>, chân <code>L/R</code> nối <code>GND</code></td>
+              </tr>
+              <tr>
+                <td>Khuếch đại &amp; Loa</td>
+                <td><b>MAX98357A + Loa 3W 8Ω</b></td>
+                <td><code>DIN=7</code>, <code>BCLK=15</code>, <code>LRC=16</code></td>
+                <td><code>GAIN</code> nối <code>GND</code>, phát nhạc ZingMP3 trực tiếp</td>
+              </tr>
+              <tr>
+                <td>Màn hình hiển thị</td>
+                <td><b>OLED 1.3" SH1106 (128×64)</b></td>
+                <td>I2C <code>0x3C</code> • <code>SDA=9</code>, <code>SCL=8</code> (cũ: <code>46</code>)</td>
+                <td>Bù lệch cột <code>2px</code>, tự phục hồi bus I2C chống treo</td>
+              </tr>
+              <tr>
+                <td>Cảm biến khoảng cách</td>
+                <td><b>Laser ToF GY-VL53L0X</b></td>
+                <td>I2C <code>0x29</code> • <code>SDA=11</code>, <code>SCL=10</code></td>
+                <td>Gắn nghiêng ~45° chống rơi mép bàn &amp; né vật cản</td>
+              </tr>
+              <tr>
+                <td>Cảm biến chạm</td>
+                <td><b>Module điện dung TTP223</b></td>
+                <td><code>GPIO 17</code> (Active-HIGH)</td>
+                <td>1 chạm hội thoại, giữ ≥500ms PTT, 3 chạm tự hành</td>
+              </tr>
+              <tr>
+                <td>Động cơ &amp; Công suất</td>
+                <td><b>Mini L298N + 2× N20 90°</b></td>
+                <td>Trái <code>40/42</code> (tránh <code>41</code> hỏng), Phải <code>2/1</code></td>
+                <td>Bánh <code>39.5×6mm</code>, trục <code>52mm</code>, bi lăn <code>42mm</code></td>
+              </tr>
+              <tr>
+                <td>Đèn &amp; Nguồn</td>
+                <td><b>LED ngoài + Pin 18350 (5V 2A)</b></td>
+                <td>LED <code>GPIO 3</code>, Sạc Type-C tăng áp 5V 2A</td>
+                <td>Nối chung <code>GND</code> toàn mạch để tránh nhiễu/sụt áp</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: KÍCH HOẠT MCP & TRẠNG THÁI HUB CÔNG KHAI (F13)      -->
+    <!-- ========================================================= -->
+    <section id="tab-mcp" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>
+          <span>☁️ Kết Nối Cloud MCP Hub Công Khai</span>
+          <span id="hubLiveBadge" class="badge neutral"><span class="dot off"></span>Chưa kiểm tra</span>
+        </h2>
+        <label class="field-label" for="hubUrlInput">Địa chỉ Cloud MCP Hub (tự lưu trên trình duyệt)</label>
+        <div class="input-row">
+          <input type="url" id="hubUrlInput" placeholder="https://xiaozhi-robot-server.onrender.com" />
+          <button type="button" class="btn primary" id="btnCheckHub">🔄 Kiểm tra trạng thái</button>
+          <button type="button" class="btn sm" id="btnHubRender">Render Cloud</button>
+          <button type="button" class="btn sm" id="btnHubLocal">Localhost :7860</button>
+        </div>
+        <div id="hubStatusMsg" class="callout hidden"></div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-k">Trạng thái Hub</div>
+            <div class="stat-v" id="statHubOnline">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Robot đang Online</div>
+            <div class="stat-v" id="statDevices">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Số công cụ MCP</div>
+            <div class="stat-v" id="statToolsCount">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Thời gian chạy (Uptime)</div>
+            <div class="stat-v" id="statUptime">—</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between;">
+          <button type="button" class="btn sm" id="btnToggleTools">📦 Xem danh sách công cụ MCP</button>
+          <span class="muted small" id="hubServiceLabel">Dịch vụ: —</span>
+        </div>
+
+        <div id="toolsCatalogWrap" class="hidden" style="margin-top: 12px;">
+          <input type="search" id="toolFilterInput" placeholder="Tìm nhanh công cụ (VD: weather, gold_price, lunar...)" />
+          <div id="toolsCatalogList" class="tools-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>🚀 Gửi Yêu Cầu Kích Hoạt MCP Cho Robot</span></h2>
+        <p class="muted small">
+          Dán URL <b>Điểm cuối MCP</b> lấy từ <code>xiaozhi.me</code> để đưa thiết bị vào hàng chờ duyệt an toàn của chủ shop (không lộ danh sách thiết bị riêng tư).
+        </p>
+
+        <form id="mcpRegisterForm" novalidate>
+          <div class="grid2">
+            <div>
+              <label class="field-label" for="regName">Tên khách hàng / Biệt danh Robot * (tối đa 120 ký tự)</label>
+              <input type="text" id="regName" maxlength="120" required placeholder="VD: Anh Minh - Robot Bàn Học #108" />
+            </div>
+            <div>
+              <label class="field-label" for="regNote">Ghi chú thêm (tùy chọn, tối đa 300 ký tự)</label>
+              <input type="text" id="regNote" maxlength="300" placeholder="VD: Bản GPIO 8, SĐT/Zalo liên hệ..." />
+            </div>
+          </div>
+
+          <label class="field-label" for="regEndpoint">URL Điểm cuối MCP * (<code>wss://api.xiaozhi.me/mcp/?token=...</code>)</label>
+          <input type="url" id="regEndpoint" maxlength="512" required placeholder="wss://api.xiaozhi.me/mcp/?token=..." />
+
+          <div class="btn-row">
+            <button type="submit" class="btn primary" id="btnSubmitRegister">📨 Gửi yêu cầu kích hoạt</button>
+            <button type="button" class="btn" id="btnClearRegister">Xóa biểu mẫu</button>
+          </div>
+        </form>
+
+        <div id="regResult" class="callout hidden"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: WEB FLASHER (ESPTOOL-JS, F14)                      -->
+    <!-- ========================================================= -->
+    <section id="tab-flasher" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>
+          <span>⚡ Nạp Firmware 1-Click Qua USB (Web Serial)</span>
+          <span class="badge">ESP32-S3 • 16MB • DIO • 80MHz • 0x0</span>
+        </h2>
+
+        <div id="flasherSerialWarn" class="callout err hidden">
+          ⚠️ Trình duyệt hiện tại không hỗ trợ <b>Web Serial API</b> (<code>navigator.serial</code>). Vui lòng mở trang bằng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> trên máy tính (qua <code>https://</code> hoặc <code>http://localhost</code>).
+        </div>
+
+        <div class="callout warn">
+          <b>⚠️ 2 Lưu ý quan trọng TRƯỚC KHI NẠP:</b>
+          <ul class="guide-list" style="margin-top: 6px;">
+            <li><b>1. Ghi đè phân vùng NVS (<code>0x9000</code>):</b> Nạp file firmware gộp 16MB tại địa chỉ <code>0x0</code> sẽ <b>xóa Wi-Fi đã lưu</b> và toàn bộ cấu hình NVS (<code>hw_cfg</code>, <code>motor_cal</code>, <code>ui_cfg</code>, <code>ai_mem</code>). Sau khi nạp xong, robot sẽ phát lại Wi-Fi <code>Xiaozhi-XXXX</code> để bạn cài lại mạng.</li>
+            <li><b>2. Mạch đời cũ dùng OLED SCL = GPIO 46:</b> Firmware mới mặc định <code>OLED SCL = GPIO 8</code> để tránh lỗi <code>Wrong boot mode (0x24)</code>. Với mạch cũ, nếu nạp báo lỗi <code>0x24</code> hãy giữ nút <code>BOOT</code> + bấm <code>RST</code> (hoặc rút tạm dây SCL chân 46 lúc nạp). Sau khi nạp xong và vào Wi-Fi, mở Web Robot → Tab 5 <b><code>⚙️ Chân GPIO</code></b> → đổi <code>OLED SCL</code> thành <code>46</code>.</li>
+          </ul>
+        </div>
+
+        <div class="grid2" style="margin-top: 14px;">
+          <div class="card-sub">
+            <h3>1. Chọn nguồn Firmware (.bin)</h3>
+            <label class="field-label" for="flashSourceMode">Nguồn file nạp tại offset <code>0x0</code></label>
+            <select id="flashSourceMode">
+              <option value="default">Firmware chuẩn mặc định (./firmware/xiaozhi-robot-cloud-16mb.bin)</option>
+              <option value="local">Chọn file .bin thủ công từ máy tính</option>
+            </select>
+
+            <div id="defaultFirmwareInfo" class="callout info" style="margin-top: 10px;">
+              <div>Đường dẫn mặc định: <code>./firmware/xiaozhi-robot-cloud-16mb.bin</code></div>
+              <div id="defaultBinStatus" class="small" style="margin-top: 4px;">Chưa kiểm tra tệp firmware trên máy chủ.</div>
+              <div class="btn-row" style="margin-top: 8px;">
+                <button type="button" class="btn sm" id="btnCheckDefaultBin">🔍 Kiểm tra file mặc định</button>
+              </div>
+            </div>
+
+            <div id="localFirmwarePicker" class="hidden" style="margin-top: 10px;">
+              <label class="field-label" for="localBinInput">Chọn file <code>.bin</code> 16MB gộp trên máy tính</label>
+              <input type="file" id="localBinInput" accept=".bin" />
+              <div id="localBinMeta" class="muted small" style="margin-top: 6px;">Chưa chọn tệp nào.</div>
+            </div>
+          </div>
+
+          <div class="card-sub">
+            <h3>2. Tham số nạp &amp; Thực thi</h3>
+            <label class="field-label" for="flashBaudSelect">Tốc độ Baudrate nạp USB</label>
+            <select id="flashBaudSelect">
+              <option value="460800" selected>460800 bps (Chuẩn nhanh, mặc định)</option>
+              <option value="115200">115200 bps (An toàn nếu cáp USB kém)</option>
+            </select>
+
+            <div class="muted small" style="margin-top: 10px;">
+              Cấu hình nạp khóa cứng: <code>address: 0x0</code>, <code>flashSize: 16MB</code>, <code>flashMode: dio</code>, <code>flashFreq: 80m</code>, <code>compress: true</code>, tự <code>hard_reset</code> sau khi xong.
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btnStartFlash">⚡ Kết nối cổng COM &amp; Nạp Firmware</button>
+              <button type="button" class="btn sm" id="btnClearFlashLog">🧹 Xóa log nạp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Tiến trình nạp firmware">
+          <div id="flashProgressBar" class="progress-bar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="flashProgressLabel">Sẵn sàng nạp firmware</span>
+          <span id="flashProgressPct">0%</span>
+        </div>
+
+        <div id="flashStatusBanner" class="callout hidden"></div>
+        <div id="flashTerminal" class="terminal" aria-live="polite">Chờ thao tác nạp firmware...</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: CHẨN ĐOÁN SERIAL & WEB MONITOR (F15)               -->
+    <!-- ========================================================= -->
+    <section id="tab-monitor" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>
+          <span>🩺 Chẩn Đoán Phần Cứng Qua Serial (115200 bps)</span>
+          <span id="monitorConnBadge" class="badge neutral"><span class="dot off"></span>Chưa kết nối Serial</span>
+        </h2>
+
+        <div id="monitorSerialWarn" class="callout warn hidden">
+          ⚠️ Trình duyệt không có <code>navigator.serial</code> — bạn vẫn có thể dùng chức năng <b>Dán Log</b> hoặc <b>Chạy mẫu kiểm thử offline</b> ngay bên dưới.
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btnMonitorConnect">🔌 Kết nối Serial (115200)</button>
+          <button type="button" class="btn danger hidden" id="btnMonitorDisconnect">⏹️ Ngắt kết nối</button>
+          <button type="button" class="btn" id="btnMonitorClear">🧹 Xóa log</button>
+          <button type="button" class="btn" id="btnMonitorDownload">💾 Tải log (.txt)</button>
+          <label class="muted small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="chkMonitorAutoScroll" checked /> Tự cuộn (Auto-scroll)
+          </label>
+        </div>
+
+        <div class="btn-row" style="margin-top: 10px;">
+          <button type="button" class="btn sm ok" id="btnSampleBootOk">🧪 Chạy mẫu: Khởi động Chuẩn (Kiểm thử offline)</button>
+          <button type="button" class="btn sm warn" id="btnSampleBootFault">🧪 Chạy mẫu: Mô phỏng Đa lỗi (Kiểm thử offline)</button>
+          <button type="button" class="btn sm" id="btnTogglePasteLog">📋 Dán log thủ công để chẩn đoán</button>
+        </div>
+
+        <div id="pasteLogBox" class="hidden" style="margin-top: 12px;">
+          <label class="field-label" for="pasteLogInput">Dán nhật ký ESP_LOG / Serial Monitor vào đây:</label>
+          <textarea id="pasteLogInput" placeholder="Dán toàn bộ log khởi động ESP32-S3 vào đây..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn primary sm" id="btnAnalyzePastedLog">🔍 Phân tích Log vừa dán</button>
+          </div>
+        </div>
+
+        <!-- Extracted Robot IP Callout -->
+        <div id="monitorIpCallout" class="callout ok hidden" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <b>🌐 Đã tìm thấy địa chỉ IP Robot trên mạng LAN:</b> <code id="detectedIpText">—</code>
+            <span class="small muted" id="detectedSclText"></span>
+          </div>
+          <button type="button" class="btn sm primary" id="btnJumpToStudioWithIp">👀 Mở sang Kho Mắt với IP này</button>
+        </div>
+
+        <!-- Hardware Diagnostic Cards -->
+        <div id="diagCards" class="diag-grid"></div>
+
+        <div class="callout info small">
+          <b>💡 Mẹo kỹ thuật INMP441:</b> Hàm <code>NoAudioCodec::Read()</code> không in log lỗi nếu mất tín hiệu chân dữ liệu <code>SD</code> (I2S RX timeout trả về <code>0</code> im lặng). Nếu thẻ <b>INMP441</b> báo xanh nhờ khởi tạo WakeNet/NS Pro thành công nhưng robot không nghe thấy <code>"Hi Lily"</code>, hãy kiểm tra lại dây <code>SD=GPIO 6</code>, <code>WS=GPIO 4</code>, <code>SCK=GPIO 5</code>, nguồn <code>3.3V</code> và chân <code>L/R=GND</code>.
+        </div>
+
+        <div id="monitorTerminal" class="terminal" aria-live="polite">Sẵn sàng nhận dữ liệu Serial 115200 bps hoặc chạy mẫu chẩn đoán offline...</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: KHO MẮT 5 PHONG CÁCH & 49 BIỂU CẢM (F16)          -->
+    <!-- ========================================================= -->
+    <section id="tab-studio" class="panel" role="tabpanel">
+      <div class="studio-layout">
+        <!-- LEFT: 128x64 OLED PREVIEW + STYLE + ROBOT SYNC -->
+        <div>
+          <div class="card">
+            <h2>
+              <span>🖥️ Xem Trước OLED SH1106 (128×64)</span>
+              <span class="badge">10 FPS Live</span>
+            </h2>
+            <div class="oled-stage">
+              <div class="oled-bezel">
+                <canvas id="oledCanvas" width="128" height="64"></canvas>
+              </div>
+              <div class="oled-meta">
+                <span>Style: <b id="previewStyleLabel">cozmo</b></span>
+                <span>•</span>
+                <span>Face: <b id="previewEmotionLabel">neutral</b></span>
+                <span>•</span>
+                <span>Scale: <b id="previewScaleLabel">1.00</b>x</span>
+              </div>
+            </div>
+
+            <h4>🎨 5 Phong Cách Mắt (Eye Style)</h4>
+            <div class="style-grid" id="eyeStyleSelector">
+              <button type="button" class="btn style-btn active-pill" data-style="cozmo">Cozmo</button>
+              <button type="button" class="btn style-btn" data-style="kawaii">Kawaii</button>
+              <button type="button" class="btn style-btn" data-style="pixel">Pixel</button>
+              <button type="button" class="btn style-btn" data-style="cyber">Cyber</button>
+              <button type="button" class="btn style-btn" data-style="minimal">Minimal</button>
+            </div>
+
+            <div class="sep"></div>
+
+            <div>
+              <label class="field-label" for="eyeScaleRange">Kích thước mắt (<code>eye_scale</code>): <b id="eyeScaleVal">1.00</b>x (0.50 – 2.00)</label>
+              <div class="input-row">
+                <input type="range" id="eyeScaleRange" min="0.5" max="2.0" step="0.05" value="1.0" />
+                <input type="number" id="eyeScaleInput" min="0.5" max="2.0" step="0.05" value="1.0" style="max-width: 84px;" />
+              </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <label class="toggle-row">
+                <span>Chỉ hiện biểu cảm toàn màn hình (<code>face_only</code>)</span>
+                <input type="checkbox" id="chkFaceOnly" />
+              </label>
+              <label class="toggle-row">
+                <span>Hiện phụ đề chữ chạy phía dưới (<code>subtitles</code>)</span>
+                <input type="checkbox" id="chkSubtitles" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Phản xạ nhích bánh xe theo cảm xúc (<code>reflex</code>)</span>
+                <input type="checkbox" id="chkReflex" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Tự động gửi lên Robot ngay khi bấm biểu cảm</span>
+                <input type="checkbox" id="chkAutoSync" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>📡 Đồng Bộ Với Robot Qua Wi-Fi LAN</span>
+              <span id="robotSyncBadge" class="badge neutral">Chế độ xem trước</span>
+            </h2>
+            <label class="field-label" for="robotUrlInput">Địa chỉ Web nội bộ của Robot</label>
+            <div class="input-row">
+              <input type="url" id="robotUrlInput" placeholder="http://robot.local" />
+              <button type="button" class="btn sm" id="btnPresetRobotLocal">robot.local</button>
+              <button type="button" class="btn sm hidden" id="btnPresetDetectedIp">IP Serial</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn" id="btnRobotLoadState">📥 Đọc từ Robot (GET /api/state)</button>
+              <button type="button" class="btn primary" id="btnRobotPushFace">📤 Áp dụng lên Robot (POST /api/face)</button>
+              <button type="button" class="btn sm" id="btnCopyFaceJson">📋 Sao chép JSON cấu hình</button>
+            </div>
+
+            <div id="mixedContentBox" class="callout warn hidden">
+              <b>⚠️ Lưu ý Mixed Content (HTTPS → HTTP LAN):</b>
+              <p class="small" style="margin-top: 4px;">
+                Trang đang chạy qua <code>HTTPS</code> nhưng địa chỉ robot là <code>http://</code> nội bộ, nên trình duyệt có thể chặn gọi API trực tiếp từ trang này. Bạn vẫn có thể xem trước mượt mà tại đây, hoặc mở thẳng giao diện robot / cho phép <i>Insecure content</i> trong cài đặt trang của Chrome.
+              </p>
+              <div class="btn-row" style="margin-top: 8px;">
+                <a id="btnOpenRobotTab" class="btn sm warn" href="http://robot.local" target="_blank" rel="noopener noreferrer">🔗 Mở Robot trong tab mới</a>
+              </div>
+            </div>
+
+            <div id="robotSyncMsg" class="callout hidden"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 49 EXPRESSIONS -->
+        <div class="card">
+          <h2>
+            <span>✨ Kho 49 Biểu Cảm Chuẩn Firmware</span>
+            <span class="badge" id="exprCountBadge">49 biểu cảm</span>
+          </h2>
+          <p class="muted small">Bấm vào bất kỳ biểu cảm nào để xem trước ngay trên màn hình OLED 128×64 và đồng bộ xuống robot.</p>
+
+          <h4>☀️ Nhóm C — 10 Biểu Tượng Thời Tiết</h4>
+          <div class="expr-grid" id="exprGroupWeather"></div>
+
+          <h4>✨ Nhóm B — 11 Trạng Thái &amp; Biểu Cảm Đặc Biệt</h4>
+          <div class="expr-grid" id="exprGroupStatus"></div>
+
+          <h4>😊 Nhóm A — 28 Biểu Cảm Mắt Cozmo / Emo</h4>
+          <div class="expr-grid" id="exprGroupEyes"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Kiên Invent (@kien.invent) • Robot AI Tự Hành XiaoZhi ESP32-S3 • Static Customer Portal (GitHub Pages / Cloudflare Pages Ready)
+    </footer>
+  </div>
+</body>
+</html>
