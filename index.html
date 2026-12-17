@@ -3,193 +3,742 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XiaoZhi ESP32-S3 — Cổng Khách Hàng &amp; Hậu Mãi | Kiên Invent</title>
+  <title>Kiên Invent — Robot AI Tự Hành XiaoZhi ESP32-S3 | Sản phẩm, Tài liệu &amp; Hậu mãi</title>
+  <meta name="description" content="Robot AI Tự Hành XiaoZhi ESP32-S3 (Kiên Invent) — Nghe hiểu tiếng Việt, 0đ phí duy trì, tự hành chống rơi bàn, 5 kiểu mắt × 49 biểu cảm, nhạc ZingMP3 &amp; Radio VOV, Web Flasher &amp; Tài liệu đầy đủ." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Crect x='14' y='20' width='14' height='22' rx='5' fill='%2338bdf8'/%3E%3Crect x='36' y='20' width='14' height='22' rx='5' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
   <script defer src="./app.js"></script>
 </head>
 <body>
+  <!-- STICKY TOP NAVBAR (iot.vuitv.dev style) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-link" data-jump-tab="home" aria-label="Về trang chủ Kiên Invent">
+        <span class="brand-icon" aria-hidden="true">🤖</span>
+        <span>kieninvent<span class="brand-dot">.iot</span></span>
+      </button>
+
+      <nav class="top-nav" role="tablist" aria-label="Điều hướng chính">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="home">🏠 Sản phẩm</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="docs">📚 Tài liệu</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">☁️ Kích hoạt MCP</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flasher">⚡ Nạp Firmware</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="monitor">🩺 Chẩn đoán</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="studio">👀 Kho Mắt</button>
+      </nav>
+    </div>
+  </header>
+
   <div class="container">
-    <!-- HERO HEADER -->
-    <header class="hero">
-      <div class="hero-brand">
-        <h1>🤖 XiaoZhi ESP32-S3 — Cổng Khách Hàng &amp; Hậu Mãi</h1>
-        <p>Kiên Invent (@kien.invent) • Robot AI Tự Hành 2WD • Kích hoạt MCP 0đ • Web Flasher • Chẩn đoán Serial • Kho Mắt OLED</p>
-      </div>
-      <div class="hero-badges">
+    <!-- COMPACT STATUS STRIP -->
+    <div class="status-strip">
+      <div class="status-strip-left">
         <span id="serialSupportBadge" class="badge neutral">Kiểm tra Web Serial...</span>
         <span id="heroHubBadge" class="badge neutral"><span class="dot off"></span>MCP Hub: Chờ kiểm tra</span>
         <span class="badge">Wake Word: "Hi Lily"</span>
+        <span class="badge ok">0đ phí duy trì hàng tháng</span>
       </div>
-    </header>
-
-    <!-- 5-TAB NAVIGATION -->
-    <nav class="tabs" role="tablist" aria-label="Chức năng chính">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="guide">📘 Hướng dẫn</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">☁️ Kích hoạt MCP</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flasher">⚡ Nạp Firmware</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="monitor">🩺 Chẩn đoán Serial</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="studio">👀 Kho Mắt &amp; Biểu cảm</button>
-    </nav>
+      <div class="status-strip-right">
+        Kiên Invent • TikTok <b>@kien.invent</b> • ESP32-S3 N16R8
+      </div>
+    </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: HƯỚNG DẪN SỬ DỤNG & LẤY TOKEN MCP (F12)           -->
+    <!-- TAB 1: TRANG CHỦ & SẢN PHẨM (BẢN HOÀN THIỆN 1.700.000 ₫)  -->
     <!-- ========================================================= -->
-    <section id="tab-guide" class="panel active" role="tabpanel">
-      <div class="card">
-        <h2>
-          <span>📘 Hướng Dẫn Khởi Động Nhanh &amp; Thiết Lập Ban Đầu</span>
-          <span class="badge ok">Không mất phí duy trì hàng tháng</span>
-        </h2>
-        <p class="muted">
-          Tài liệu chuẩn cho <b>Robot AI Tự Hành XiaoZhi ESP32-S3 (N16R8)</b>. Toàn bộ dịch vụ đám mây chạy trên hạ tầng <code>xiaozhi.me</code> + Cloud MCP Hub miễn phí.
-        </p>
-
-        <div class="grid2" style="margin-top: 14px;">
-          <div class="step-card">
-            <div class="step-head">
-              <span class="step-num">1</span>
-              <h3>Mở hộp &amp; Kết nối Wi-Fi lần đầu</h3>
-            </div>
-            <ul class="guide-list">
-              <li>Cấp nguồn qua cổng <b>Type-C (5V 2A)</b> hoặc pin Lithium <b>18350</b> tích hợp.</li>
-              <li>Khi chưa có Wi-Fi (hoặc quá 60 giây không kết nối được / bấm nút <code>BOOT</code> <code>GPIO 0</code> lúc mới khởi động), robot tự phát Wi-Fi cấu hình tên <code>Xiaozhi-XXXX</code>.</li>
-              <li>Dùng điện thoại/laptop bắt Wi-Fi <code>Xiaozhi-XXXX</code>, sau đó mở trình duyệt vào <code>http://192.168.4.1</code> để chọn Wi-Fi nhà và nhập mật khẩu.</li>
-              <li>Sau khi vào mạng, gọi đánh thức bằng từ khóa: <code>"Hi Lily"</code> (hoặc chạm cảm ứng <code>TTP223</code>).</li>
-            </ul>
-          </div>
-
-          <div class="step-card">
-            <div class="step-head">
-              <span class="step-num">2</span>
-              <h3>Cử chỉ cảm ứng TTP223 (GPIO 17) &amp; Nút BOOT</h3>
-            </div>
-            <ul class="guide-list">
-              <li><b>1 chạm nhanh (&lt; 0.5 giây)</b>: Bật/Tắt hội thoại liên tục; đồng thời tự động tắt mã QR nếu đang hiện, dừng nhạc ZingMP3, tắt tự hành hoặc tắt chuông báo thức.</li>
-              <li><b>Nhấn giữ (≥ 500ms)</b>: Chế độ <i>Push-to-Talk</i> (giữ để nói, thả tay ra để robot gửi câu hỏi).</li>
-              <li><b>3 chạm liên tiếp</b>: Bật/Tắt nhanh chế độ <b>Robot Tự Hành</b> tránh vật cản &amp; chống rơi mép bàn bằng cảm biến Laser <code>VL53L0X</code> (góc nghiêng 45°).</li>
-              <li><b>Nút BOOT (GPIO 0)</b> trên mạch ESP32-S3: Tắt mã QR (nếu đang hiện) hoặc Bật/Tắt hội thoại.</li>
-            </ul>
+    <section id="tab-home" class="panel active" role="tabpanel">
+      <div class="hero-home">
+        <div>
+          <h1>Robot AI Tự Hành XiaoZhi<br />nghe hiểu tiếng Việt</h1>
+          <p>
+            Trợ lý AI thông minh chạy trên ESP32-S3: trò chuyện tự nhiên, tự hành 2WD chống rơi mép bàn,
+            5 kiểu mắt × 49 biểu cảm OLED, phát nhạc ZingMP3 &amp; nghe Radio VOV trực tiếp —
+            <b>mua 1 lần, không mất phí duy trì hàng tháng</b>.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#san-pham" class="btn btn-hero-white">🛒 Xem bản hoàn thiện (1.700.000 ₫)</a>
+            <button type="button" class="btn btn-hero-ghost" data-jump-doc="quickstart">📚 Hướng dẫn cài đặt</button>
+            <button type="button" class="btn btn-hero-ghost" data-jump-tab="flasher">⚡ Nạp Firmware USB</button>
           </div>
         </div>
-
-        <div class="callout warn" style="margin-top: 14px;">
-          <b>⚠️ Lưu ý tương thích chân OLED SCL (GPIO 8 vs GPIO 46):</b>
-          <ul class="guide-list" style="margin-top: 6px;">
-            <li><b>Firmware mới (mặc định)</b> sử dụng <code>OLED SCL = GPIO 8</code> để loại bỏ hoàn toàn lỗi <code>Wrong boot mode (0x24)</code> khi cắm cáp USB nạp code.</li>
-            <li><b>Với mạch đời cũ đấu dây OLED SCL ở GPIO 46</b>: Sau khi nạp firmware mới và kết nối Wi-Fi xong, bạn mở Web điều khiển nội bộ của robot (<code>http://robot.local</code> hoặc IP hiện trên màn hình OLED khi nói <i>"Mở mã QR"</i>) → vào Tab 5 <b><code>⚙️ Chân GPIO</code></b> → đổi <code>OLED SCL</code> từ <code>8</code> về <code>46</code> → bấm <b>Lưu GPIO &amp; Khởi Động Lại</b>.</li>
-            <li>Nếu khi nạp qua USB trên mạch cũ gặp lỗi <code>Wrong boot mode (0x24)</code>: hãy giữ nút <code>BOOT</code> + bấm <code>RST</code> (hoặc rút tạm dây <code>SCL</code> ở chân 46 / nối tạm <code>46-GND</code> khi nạp, rồi tháo dây nối tạm ngay khi nạp xong).</li>
+        <div class="hero-highlight-box">
+          <ul>
+            <li>✅ <b>Cài sẵn firmware mới nhất</b> — mở hộp kết nối Wi-Fi là dùng</li>
+            <li>✅ <b>Tự hành 2WD chống rơi bàn</b> — cảm biến Laser VL53L0X nghiêng 45°</li>
+            <li>✅ <b>5 kiểu mắt × 49 biểu cảm</b> — OLED 1.3" SH1106 sắc nét</li>
+            <li>✅ <b>Nhạc ZingMP3 &amp; Radio VOV</b> — VOV1, VOV2, VOV Giao thông</li>
+            <li>✅ <b>27 công cụ AI Việt Nam 0đ</b> — thời tiết, giá vàng, nối từ, lịch âm...</li>
           </ul>
         </div>
       </div>
 
-      <div class="card">
+      <!-- SẢN PHẨM CHÍNH (DUY NHẤT BẢN HOÀN THIỆN 1.700.000 ₫) -->
+      <div class="card" id="san-pham">
         <h2>
-          <span>🔗 Hướng Dẫn Lấy Link MCP Token Trên xiaozhi.me</span>
-          <button type="button" class="btn sm primary" id="btnGoMcpTab">Chuyển sang Tab Kích hoạt MCP →</button>
+          <span>🛒 Sản Phẩm — Bản Hoàn Thiện Dùng Ngay</span>
+          <span class="badge ok">Made-to-Order • Test kỹ trước khi giao</span>
         </h2>
-        <div class="grid3" style="margin-top: 10px;">
-          <div class="step-card">
-            <div class="step-head">
-              <span class="step-num">1</span>
-              <h3>Thêm thiết bị trên xiaozhi.me</h3>
+
+        <div class="product-featured" style="margin-top: 12px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="badge">Phiên bản tiêu chuẩn</span>
+              <span class="badge ok">Cài sẵn Firmware + 27 công cụ MCP</span>
             </div>
-            <p class="muted small">
-              Đăng nhập tài khoản tại <code>xiaozhi.me</code> → vào mục <b>Thiết bị (Devices)</b> → bấm <b>Thêm thiết bị</b> → nhập <b>mã xác thực 6 số</b> mà robot đọc ra loa / hiển thị trên OLED lần đầu kết nối.
+            <h3 style="font-size:1.22rem;margin-bottom:6px;">Robot AI Tự Hành XiaoZhi ESP32-S3 (Hoàn Thiện)</h3>
+            <p class="muted small" style="margin-bottom:14px;">
+              Lắp ráp hoàn chỉnh, hiệu chỉnh động cơ &amp; cảm biến chống rơi mép bàn trước khi gửi.
+              Khách hàng nhận máy chỉ cần kết nối Wi-Fi nhà 2.4 GHz và nhập mã kích hoạt trên <code>xiaozhi.me</code> là trò chuyện ngay.
             </p>
+
+            <div class="price-tag">1.700.000 ₫</div>
+            <div class="price-sub">Mua 1 lần — 0đ phí duy trì hàng tháng • Hỗ trợ hậu mãi trọn đời qua Portal</div>
+
+            <div class="btn-row" style="margin-top:16px;">
+              <a class="btn primary" href="https://www.tiktok.com/@kien.invent" target="_blank" rel="noopener noreferrer">💬 Đặt hàng qua TikTok @kien.invent</a>
+              <button type="button" class="btn" data-jump-doc="policies">📄 Chính sách đặt cọc &amp; bảo hành</button>
+              <button type="button" class="btn" data-jump-tab="studio">👀 Xem thử 5 kiểu mắt OLED</button>
+            </div>
           </div>
-          <div class="step-card">
-            <div class="step-head">
-              <span class="step-num">2</span>
-              <h3>Sao chép Điểm cuối MCP</h3>
-            </div>
-            <p class="muted small">
-              Trong phần cấu hình thiết bị vừa thêm trên <code>xiaozhi.me</code>, mở mục <b>Điểm cuối MCP (MCP Endpoint)</b> → sao chép toàn bộ đường dẫn dạng:
-              <br /><code>wss://api.xiaozhi.me/mcp/?token=...</code>
-            </p>
-          </div>
-          <div class="step-card">
-            <div class="step-head">
-              <span class="step-num">3</span>
-              <h3>Gửi kích hoạt qua Tab 2</h3>
-            </div>
-            <p class="muted small">
-              Mở Tab <b>☁️ Kích hoạt MCP</b> trên cổng này → nhập tên khách hàng / biệt danh robot → dán URL <code>wss://api.xiaozhi.me/mcp/?token=...</code> → bấm <b>Gửi yêu cầu kích hoạt</b> để chủ shop duyệt kết nối 20+ công cụ Việt Nam.
-            </p>
+
+          <div class="card-sub">
+            <h3>Cấu hình phần cứng thực tế</h3>
+            <ul class="guide-list" style="margin-top:6px;">
+              <li><b>CPU</b>: ESP32-S3-DevKitC-1 (N16R8) — 16MB Flash, 8MB Octal PSRAM.</li>
+              <li><b>Màn hình</b>: OLED 1.3" SH1106 (128×64) — 5 kiểu mắt × 49 biểu cảm.</li>
+              <li><b>Âm thanh</b>: Micro MEMS INMP441 (lọc ồn 2 tầng) + Amp MAX98357A &amp; Loa 3W 8Ω.</li>
+              <li><b>Tự hành 2WD</b>: Cảm biến Laser ToF GY-VL53L0X (nghiêng 45° chống rơi bàn &amp; né vật cản) + Mini L298N + 2× Động cơ N20 90°.</li>
+              <li><b>Tương tác &amp; Nguồn</b>: Cảm biến chạm TTP223, LED ngoài GPIO 3, Pin Lithium 18350 + mạch sạc tăng áp Type-C 5V 2A.</li>
+              <li><b>Phần mềm đi kèm</b>: Web điều khiển nội bộ <code>robot.local</code>, 27 công cụ MCP Việt Nam, 2 bộ vai trò tính cách mẫu (Ly Ly / Mắm Tôm).</li>
+            </ul>
           </div>
         </div>
       </div>
 
+      <!-- TÍNH NĂNG NỔI BẬT -->
       <div class="card">
-        <h2><span>🧩 Danh Mục Phần Cứng Chính Thức (Hardware BOM)</span></h2>
-        <p class="muted small">Thông số phần cứng thực tế của phiên bản Robot AI Tự Hành XiaoZhi ESP32-S3 (Kiên Invent):</p>
-        <div class="table-wrap">
-          <table class="bom-table">
-            <thead>
-              <tr>
-                <th>Khối chức năng</th>
-                <th>Linh kiện chính xác</th>
-                <th>Chân GPIO / Giao tiếp mặc định</th>
-                <th>Ghi chú kỹ thuật</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Vi điều khiển trung tâm</td>
-                <td><b>ESP32-S3-DevKitC-1 (N16R8)</b></td>
-                <td>USB Serial (CH343 / Native), RGB <code>GPIO 48</code>, BOOT <code>GPIO 0</code></td>
-                <td>Dual-core 240MHz, 16MB Quad Flash, 8MB Octal PSRAM</td>
-              </tr>
-              <tr>
-                <td>Micro thu âm</td>
-                <td><b>MEMS I2S INMP441</b></td>
-                <td><code>WS=4</code>, <code>SCK=5</code>, <code>SD=6</code></td>
-                <td>Bắt buộc cấp <b>3.3V</b>, chân <code>L/R</code> nối <code>GND</code></td>
-              </tr>
-              <tr>
-                <td>Khuếch đại &amp; Loa</td>
-                <td><b>MAX98357A + Loa 3W 8Ω</b></td>
-                <td><code>DIN=7</code>, <code>BCLK=15</code>, <code>LRC=16</code></td>
-                <td><code>GAIN</code> nối <code>GND</code>, phát nhạc ZingMP3 trực tiếp</td>
-              </tr>
-              <tr>
-                <td>Màn hình hiển thị</td>
-                <td><b>OLED 1.3" SH1106 (128×64)</b></td>
-                <td>I2C <code>0x3C</code> • <code>SDA=9</code>, <code>SCL=8</code> (cũ: <code>46</code>)</td>
-                <td>Bù lệch cột <code>2px</code>, tự phục hồi bus I2C chống treo</td>
-              </tr>
-              <tr>
-                <td>Cảm biến khoảng cách</td>
-                <td><b>Laser ToF GY-VL53L0X</b></td>
-                <td>I2C <code>0x29</code> • <code>SDA=11</code>, <code>SCL=10</code></td>
-                <td>Gắn nghiêng ~45° chống rơi mép bàn &amp; né vật cản</td>
-              </tr>
-              <tr>
-                <td>Cảm biến chạm</td>
-                <td><b>Module điện dung TTP223</b></td>
-                <td><code>GPIO 17</code> (Active-HIGH)</td>
-                <td>1 chạm hội thoại, giữ ≥500ms PTT, 3 chạm tự hành</td>
-              </tr>
-              <tr>
-                <td>Động cơ &amp; Công suất</td>
-                <td><b>Mini L298N + 2× N20 90°</b></td>
-                <td>Trái <code>40/42</code> (tránh <code>41</code> hỏng), Phải <code>2/1</code></td>
-                <td>Bánh <code>39.5×6mm</code>, trục <code>52mm</code>, bi lăn <code>42mm</code></td>
-              </tr>
-              <tr>
-                <td>Đèn &amp; Nguồn</td>
-                <td><b>LED ngoài + Pin 18350 (5V 2A)</b></td>
-                <td>LED <code>GPIO 3</code>, Sạc Type-C tăng áp 5V 2A</td>
-                <td>Nối chung <code>GND</code> toàn mạch để tránh nhiễu/sụt áp</td>
-              </tr>
-            </tbody>
-          </table>
+        <h2>
+          <span>✨ Những việc Robot làm được ngay khi nhận máy</span>
+          <button type="button" class="btn sm" data-jump-doc="intro">Xem chi tiết trong Tài liệu →</button>
+        </h2>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>🗣️ Trò chuyện tiếng Việt</h3>
+            <p>Gọi đánh thức <code>"Hi Lily"</code> hoặc chạm cảm biến TTP223 để hỏi đáp, trò chuyện theo tính cách Ly Ly hoặc Mắm Tôm.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎵 Nhạc ZingMP3 &amp; Radio VOV</h3>
+            <p>Nói tên bài hát để phát trực tiếp ZingMP3, hoặc mở ngay <b>VOV1, VOV2, VOV3, VOV Giao thông Hà Nội / TP.HCM</b>, Lofi học bài.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🚗 Tự hành chống rơi mép bàn</h3>
+            <p>Chạm 3 lần để bật tự hành: cảm biến Laser đo mặt bàn 200Hz, tự phanh, lùi và xoay né khi gặp vật cản hoặc hụt mép bàn.</p>
+          </div>
+          <div class="feature-item">
+            <h3>👀 5 kiểu mắt × 49 biểu cảm</h3>
+            <p>Cozmo, Kawaii, Pixel, Cyber, Minimal — tự đổi mắt theo cảm xúc câu nói và thời tiết, kèm phản xạ nhích bánh xe sinh động.</p>
+          </div>
+          <div class="feature-item">
+            <h3>☁️ 27 công cụ AI Việt Nam (0đ)</h3>
+            <p>Tra thời tiết, giá vàng, xăng dầu, tỷ giá, lịch âm, xổ số, tin tức, 600 câu lái xe, chơi nối từ tiếng Việt, kể chuyện, nấu ăn...</p>
+          </div>
+          <div class="feature-item">
+            <h3>🛠️ Web nội bộ &amp; Hậu mãi 1-click</h3>
+            <p>Lái robot, đổi mắt, lưu bộ nhớ AI, tự hiệu chỉnh góc quay qua <code>robot.local</code>; nạp firmware &amp; chẩn đoán lỗi ngay trên web này.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẮT ĐẦU TRONG 3 BƯỚC -->
+      <div class="card">
+        <h2>
+          <span>🚀 Bắt đầu sử dụng chỉ với 3 bước</span>
+          <button type="button" class="btn sm primary" data-jump-doc="quickstart">Xem hướng dẫn đầy đủ →</button>
+        </h2>
+        <div class="grid3" style="margin-top:12px;">
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">1</span><h3>Kết nối Wi-Fi 2.4 GHz</h3></div>
+            <p class="muted small">Bật robot → điện thoại bắt Wi-Fi <code>Xiaozhi-XXXX</code> → mở <code>http://192.168.4.1</code> → chọn Wi-Fi nhà (2.4 GHz) và nhập mật khẩu.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">2</span><h3>Kích hoạt trên xiaozhi.me</h3></div>
+            <p class="muted small">Đăng nhập <code>xiaozhi.me</code> → Thêm thiết bị bằng mã 6 số robot đọc → chọn Tiếng Việt &amp; dán mẫu Vai trò tính cách (Ly Ly / Mắm Tôm).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">3</span><h3>Gọi "Hi Lily" &amp; Kích hoạt MCP</h3></div>
+            <p class="muted small">Gọi <code>"Hi Lily"</code> để bắt đầu trò chuyện. Dán link Điểm cuối MCP vào Tab <b>☁️ Kích hoạt MCP</b> để mở khóa 27 công cụ Việt Nam 0đ.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: KÍCH HOẠT MCP & TRẠNG THÁI HUB CÔNG KHAI (F13)      -->
+    <!-- TAB 2: TÀI LIỆU (CÂY THÔNG TIN + NỘI DUNG + MỤC LỤC)     -->
+    <!-- ========================================================= -->
+    <section id="tab-docs" class="panel" role="tabpanel">
+      <div class="docs-layout">
+        <!-- LEFT: COLLAPSIBLE DOCUMENTATION TREE -->
+        <aside class="docs-sidebar" aria-label="Cây tài liệu">
+          <div class="docs-search-wrap">
+            <input type="search" id="docSearchInput" placeholder="🔍 Tìm trong tài liệu..." autocomplete="off" />
+          </div>
+
+          <div class="doc-group" data-doc-group>
+            <button type="button" class="doc-group-btn" aria-expanded="true">
+              <span>Bắt đầu</span><span class="doc-group-chevron">▾</span>
+            </button>
+            <div class="doc-group-items">
+              <button type="button" class="doc-nav-btn active" data-doc="intro">Giới thiệu</button>
+              <button type="button" class="doc-nav-btn" data-doc="quickstart">Bắt đầu nhanh (Setup)</button>
+            </div>
+          </div>
+
+          <div class="doc-group" data-doc-group>
+            <button type="button" class="doc-group-btn" aria-expanded="true">
+              <span>Thiết bị &amp; Phần cứng</span><span class="doc-group-chevron">▾</span>
+            </button>
+            <div class="doc-group-items">
+              <button type="button" class="doc-nav-btn" data-doc="hardware">Phần cứng &amp; Bảng BOM</button>
+              <button type="button" class="doc-nav-btn" data-doc="pinout">Sơ đồ chân GPIO</button>
+              <button type="button" class="doc-nav-btn" data-doc="touch">Cảm ứng TTP223 &amp; Nút BOOT</button>
+            </div>
+          </div>
+
+          <div class="doc-group" data-doc-group>
+            <button type="button" class="doc-group-btn" aria-expanded="true">
+              <span>Tính năng</span><span class="doc-group-chevron">▾</span>
+            </button>
+            <div class="doc-group-items">
+              <button type="button" class="doc-nav-btn" data-doc="personas">Vai trò &amp; Tính cách AI</button>
+              <button type="button" class="doc-nav-btn" data-doc="music">Nhạc ZingMP3 &amp; Radio VOV</button>
+              <button type="button" class="doc-nav-btn" data-doc="move">Di chuyển, Tự hành &amp; Mắt</button>
+              <button type="button" class="doc-nav-btn" data-doc="mcp">Công cụ AI (MCP) &amp; Hẹn giờ</button>
+              <button type="button" class="doc-nav-btn" data-doc="web">Trang điều khiển robot.local</button>
+            </div>
+          </div>
+
+          <div class="doc-group" data-doc-group>
+            <button type="button" class="doc-group-btn" aria-expanded="true">
+              <span>Hỗ trợ &amp; Chính sách</span><span class="doc-group-chevron">▾</span>
+            </button>
+            <div class="doc-group-items">
+              <button type="button" class="doc-nav-btn" data-doc="troubleshoot">Xử lý sự cố</button>
+              <button type="button" class="doc-nav-btn" data-doc="policies">Chính sách &amp; Bảo hành</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER: DOCUMENTATION CONTENT -->
+        <main class="docs-main">
+          <!-- DOC 1: GIỚI THIỆU -->
+          <article id="doc-intro" class="card doc-article active" data-doc-title="Giới thiệu">
+            <h2>📘 Giới thiệu Robot AI Tự Hành XiaoZhi (Kiên Invent)</h2>
+            <p class="muted">
+              Tài liệu chính thức dành cho <b>Robot AI Tự Hành XiaoZhi ESP32-S3 (N16R8)</b> của <b>Kiên Invent</b>.
+              Toàn bộ dịch vụ trò chuyện và công cụ mở rộng chạy trên hạ tầng <code>xiaozhi.me</code> + Cloud MCP Hub <b>0đ phí duy trì hàng tháng</b>.
+            </p>
+
+            <h3>Mới nhận robot? Bắt đầu từ đâu?</h3>
+            <p class="small">
+              Nếu bạn vừa nhận robot hoàn thiện, hãy đi thẳng sang mục <b>Bắt đầu nhanh (Setup)</b>:
+              chỉ mất 3–5 phút để kết nối Wi-Fi nhà, kích hoạt trợ lý trên <code>xiaozhi.me</code>, dán vai trò tính cách và nói câu đầu tiên.
+            </p>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn primary sm" data-jump-doc="quickstart">🚀 Sang Bắt đầu nhanh</button>
+              <button type="button" class="btn sm" data-jump-doc="personas">🎭 Chọn Vai trò tính cách (Ly Ly / Mắm Tôm)</button>
+              <button type="button" class="btn sm" data-jump-doc="music">📻 Xem kênh Radio VOV &amp; Nhạc</button>
+            </div>
+
+            <h3>Tóm tắt năng lực hệ thống</h3>
+            <ul class="guide-list">
+              <li><b>Từ đánh thức offline</b>: <code>"Hi Lily"</code> (WakeNet9 trên chip ESP32-S3, lọc ồn 2 tầng HPF 95Hz + WebRTC NS Pro).</li>
+              <li><b>Hiển thị biểu cảm</b>: 5 kiểu mắt (<code>Cozmo</code>, <code>Kawaii</code>, <code>Pixel</code>, <code>Cyber</code>, <code>Minimal</code>) × 49 biểu cảm trên OLED 1.3" SH1106.</li>
+              <li><b>Di chuyển &amp; Tự hành</b>: Điều khiển bằng giọng nói/web, 4 điệu nhảy, tự hành 2WD chống rơi mép bàn bằng Laser <code>VL53L0X</code>.</li>
+              <li><b>Giải trí trực tiếp trên chip</b>: Phát nhạc ZingMP3 128kbps và nghe trực tiếp <b>VOV1, VOV2, VOV3, VOV Giao thông Hà Nội / TP.HCM</b>, FM Hà Nội, RFI, Lofi 24/7.</li>
+              <li><b>27 công cụ AI Việt Nam (MCP)</b>: Thời tiết, giá vàng, xăng dầu, tỷ giá, chứng khoán, lịch âm, xổ số, nối từ tiếng Việt, 600 câu lái xe...</li>
+            </ul>
+            <div class="doc-pager">
+              <span></span>
+              <button type="button" class="btn sm" data-jump-doc="quickstart">Tiếp: Bắt đầu nhanh (Setup) →</button>
+            </div>
+          </article>
+
+          <!-- DOC 2: BẮT ĐẦU NHANH (SETUP KHI MUA VỀ) -->
+          <article id="doc-quickstart" class="card doc-article" data-doc-title="Bắt đầu nhanh (Setup)">
+            <h2>🚀 Bắt đầu nhanh — Cách kết nối &amp; Setup khi mua về</h2>
+            <p class="muted">
+              Bạn cần chuẩn bị: <b>robot hoàn thiện</b>, <b>điện thoại</b>, và mạng <b>Wi-Fi nhà dùng sóng 2.4 GHz</b> kèm mật khẩu.
+            </p>
+
+            <h3>Bước 1: Cấp nguồn &amp; Kiểm tra khởi động</h3>
+            <ul class="guide-list">
+              <li>Cấp nguồn qua cổng <b>Type-C (5V 2A)</b> hoặc bật công tắc pin Lithium <b>18350</b> tích hợp.</li>
+              <li>Robot bản hoàn thiện đã được nạp sẵn firmware mới nhất. Nếu màn hình OLED sáng hiện chữ/mắt robot thì <b>bỏ qua bước nạp firmware</b> và sang Bước 2.</li>
+              <li>(Chỉ khi cần nạp lại phần mềm: mở Tab <b>⚡ Nạp Firmware</b> trên Chrome/Edge máy tính và cắm cáp USB-C truyền dữ liệu).</li>
+            </ul>
+
+            <h3>Bước 2: Kết nối robot với Wi-Fi nhà (bắt buộc)</h3>
+            <ul class="guide-list">
+              <li>Khi chưa có Wi-Fi (hoặc quá 60 giây không kết nối được, hoặc bấm giữ nút <code>BOOT</code> lúc vừa bật), robot tự phát một mạng Wi-Fi cấu hình tên <code>Xiaozhi-XXXX</code> (4 ký tự cuối khác nhau ở mỗi máy).</li>
+              <li>Dùng điện thoại vào Cài đặt Wi-Fi → kết nối vào mạng <code>Xiaozhi-XXXX</code>.</li>
+              <li>Mở trình duyệt trên điện thoại và truy cập địa chỉ <code>http://192.168.4.1</code>.</li>
+              <li>Chọn đúng mạng <b>Wi-Fi nhà 2.4 GHz</b> trong danh sách, nhập chính xác mật khẩu rồi bấm <b>Kết nối / Lưu</b>. Robot sẽ tự khởi động lại và vào mạng.</li>
+            </ul>
+            <div class="callout warn" style="margin-top:10px;">
+              <b>⚠️ Lưu ý sóng Wi-Fi 5 GHz không dùng được:</b> ESP32-S3 chỉ kết nối được Wi-Fi băng tần <b>2.4 GHz</b>. Nếu modem nhà bạn phát 2 sóng, hãy chọn đúng mạng 2.4 GHz.
+            </div>
+
+            <h3>Bước 3: Kích hoạt trợ lý trên xiaozhi.me</h3>
+            <ul class="guide-list">
+              <li>Sau khi vào được Wi-Fi, robot sẽ đọc ra loa và hiển thị trên màn hình OLED <b>mã xác thực 6 số</b>.</li>
+              <li>Đăng nhập tài khoản tại <a href="https://xiaozhi.me" target="_blank" rel="noopener noreferrer">xiaozhi.me</a> → vào mục <b>Thiết bị (Devices)</b> → bấm <b>Thêm thiết bị</b> → nhập mã 6 số đó.</li>
+              <li>Trong phần cài đặt trợ lý trên <code>xiaozhi.me</code>: chọn ngôn ngữ <b>Tiếng Việt</b>, chọn giọng nói yêu thích, và dán 1 trong 2 mẫu tại mục <b>Vai trò &amp; Tính cách AI</b> vào ô <i>Mô tả vai trò (Role / System Prompt)</i> rồi bấm <b>Lưu</b>.</li>
+            </ul>
+
+            <h3>Bước 4: Kích hoạt 27 công cụ AI Việt Nam (MCP 0đ)</h3>
+            <ul class="guide-list">
+              <li>Ngay trong trang cấu hình thiết bị trên <code>xiaozhi.me</code>, mở mục <b>Điểm cuối MCP (MCP Endpoint)</b> → sao chép toàn bộ đường dẫn dạng <code>wss://api.xiaozhi.me/mcp/?token=...</code>.</li>
+              <li>Mở Tab <b>☁️ Kích hoạt MCP</b> trên cổng này → điền tên/biệt danh robot → dán đường dẫn MCP → bấm <b>Gửi yêu cầu kích hoạt</b> để Kiên Invent duyệt kết nối 27 công cụ miễn phí.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn sm primary" id="btnGoMcpTab">☁️ Mở Tab Kích hoạt MCP</button>
+              <button type="button" class="btn sm" data-jump-doc="personas">🎭 Lấy mẫu Vai trò tính cách</button>
+            </div>
+
+            <h3>Bước 5: Nói câu đầu tiên</h3>
+            <p class="small">
+              Gọi từ đánh thức <code>"Hi Lily"</code> (hoặc chạm 1 lần vào cảm biến <code>TTP223</code> / bấm nút <code>BOOT</code>), chờ robot đáp rồi thử hỏi:
+              <i>"Hôm nay thời tiết thế nào?"</i>, <i>"Mở VOV Giao thông Hà Nội"</i> hoặc <i>"Mở bài Sóng Gió"</i>.
+            </p>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="intro">← Trước: Giới thiệu</button>
+              <button type="button" class="btn sm" data-jump-doc="hardware">Tiếp: Phần cứng &amp; Bảng BOM →</button>
+            </div>
+          </article>
+
+          <!-- DOC 3: PHẦN CỨNG & BẢNG BOM -->
+          <article id="doc-hardware" class="card doc-article" data-doc-title="Phần cứng & Bảng BOM">
+            <h2>🧩 Danh mục Phần cứng Chính thức (Hardware BOM)</h2>
+            <p class="muted">Thông số linh kiện và cơ khí thực tế của Robot AI Tự Hành XiaoZhi ESP32-S3 (Kiên Invent):</p>
+
+            <h3>Bảng linh kiện 10 khối</h3>
+            <div class="table-wrap">
+              <table class="bom-table">
+                <thead>
+                  <tr>
+                    <th>Khối chức năng</th>
+                    <th>Linh kiện chính xác</th>
+                    <th>Chân GPIO / Giao tiếp mặc định</th>
+                    <th>Ghi chú kỹ thuật</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Vi điều khiển trung tâm</td>
+                    <td><b>ESP32-S3-DevKitC-1 (N16R8)</b></td>
+                    <td>USB Serial (CH343 / Native), RGB <code>GPIO 48</code>, BOOT <code>GPIO 0</code></td>
+                    <td>Dual-core 240MHz, 16MB Quad Flash, 8MB Octal PSRAM</td>
+                  </tr>
+                  <tr>
+                    <td>Micro thu âm</td>
+                    <td><b>MEMS I2S INMP441</b></td>
+                    <td><code>WS=4</code>, <code>SCK=5</code>, <code>SD=6</code></td>
+                    <td>Bắt buộc cấp <b>3.3V</b>, chân <code>L/R</code> nối <code>GND</code></td>
+                  </tr>
+                  <tr>
+                    <td>Khuếch đại &amp; Loa</td>
+                    <td><b>MAX98357A + Loa 3W 8Ω</b></td>
+                    <td><code>DIN=7</code>, <code>BCLK=15</code>, <code>LRC=16</code></td>
+                    <td><code>GAIN</code> nối <code>GND</code>, phát ZingMP3 &amp; Radio VOV trực tiếp</td>
+                  </tr>
+                  <tr>
+                    <td>Màn hình hiển thị</td>
+                    <td><b>OLED 1.3" SH1106 (128×64)</b></td>
+                    <td>I2C <code>0x3C</code> • <code>SDA=9</code>, <code>SCL=8</code> (mạch cũ: <code>46</code>)</td>
+                    <td>Bù lệch cột <code>2px</code>, tự phục hồi bus I2C chống treo</td>
+                  </tr>
+                  <tr>
+                    <td>Cảm biến khoảng cách</td>
+                    <td><b>Laser ToF GY-VL53L0X</b></td>
+                    <td>I2C <code>0x29</code> • <code>SDA=11</code>, <code>SCL=10</code></td>
+                    <td>Gắn nghiêng ~45° chống rơi mép bàn &amp; né vật cản</td>
+                  </tr>
+                  <tr>
+                    <td>Cảm biến chạm</td>
+                    <td><b>Module điện dung TTP223</b></td>
+                    <td><code>GPIO 17</code> (Active-HIGH)</td>
+                    <td>1 chạm hội thoại, giữ ≥500ms PTT, 3 chạm tự hành</td>
+                  </tr>
+                  <tr>
+                    <td>Động cơ &amp; Công suất</td>
+                    <td><b>Mini L298N + 2× N20 90°</b></td>
+                    <td>Trái <code>40/42</code> (tránh <code>41</code>), Phải <code>2/1</code></td>
+                    <td>PWM 1kHz 8-bit, có soft-start &amp; brake-soft chống sụt áp</td>
+                  </tr>
+                  <tr>
+                    <td>Đèn &amp; Nguồn</td>
+                    <td><b>LED ngoài + Pin 18350 (5V 2A)</b></td>
+                    <td>LED <code>GPIO 3</code>, Sạc tăng áp Type-C 5V 2A</td>
+                    <td>Nối chung <code>GND</code> toàn mạch để tránh nhiễu/brownout</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Thông số cơ khí khung xe 2WD</h3>
+            <ul class="guide-list">
+              <li>Đường kính bánh xe: <b>39.5 mm</b>, độ dày bánh: <b>6 mm</b>.</li>
+              <li>Khoảng cách giữa 2 bánh song song: <b>52 mm</b>.</li>
+              <li>Bi lăn đa hướng phía sau cách đường nối trục 2 bánh: <b>42 mm</b>.</li>
+            </ul>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="quickstart">← Trước: Bắt đầu nhanh</button>
+              <button type="button" class="btn sm" data-jump-doc="pinout">Tiếp: Sơ đồ chân GPIO →</button>
+            </div>
+          </article>
+
+          <!-- DOC 4: SƠ ĐỒ CHÂN GPIO -->
+          <article id="doc-pinout" class="card doc-article" data-doc-title="Sơ đồ chân GPIO">
+            <h2>🔌 Sơ đồ chân GPIO mặc định</h2>
+            <p class="muted">
+              Bảng đối chiếu chân mặc định trong firmware (<code>config.h</code>). Thiết bị đã tùy chỉnh chân qua Tab 5 trên <code>robot.local</code> sẽ lưu trong NVS <code>hw_cfg</code>.
+            </p>
+
+            <h3>Lưu ý sống còn về OLED SCL (GPIO 8 vs GPIO 46)</h3>
+            <div class="callout warn">
+              <ul class="guide-list">
+                <li><b>Firmware mới (mặc định)</b> dùng <code>OLED SCL = GPIO 8</code> để loại bỏ hoàn toàn lỗi <code>Wrong boot mode (0x24)</code> khi nạp USB.</li>
+                <li><b>Với mạch đời cũ hàn OLED SCL ở GPIO 46</b>: sau khi nạp firmware mới và vào Wi-Fi, mở <code>http://robot.local</code> → Tab 5 <b>⚙️ Chân GPIO</b> → đổi <code>OLED SCL</code> từ <code>8</code> về <code>46</code> → bấm Lưu &amp; Khởi động lại.</li>
+                <li>Nếu mạch cũ báo lỗi <code>0x24</code> khi nạp USB: giữ nút <code>BOOT</code> + bấm <code>RST</code> (hoặc rút tạm dây SCL chân 46 khi nạp).</li>
+                <li><b>Không dùng GPIO 41</b> (đã chuyển IN1 động cơ trái sang <code>GPIO 40</code>).</li>
+              </ul>
+            </div>
+
+            <h3>Bảng chân chi tiết theo khối</h3>
+            <div class="grid2" style="margin-top:10px;">
+              <div class="card-sub">
+                <h4>OLED SH1106 (I2C 0x3C) &amp; Laser VL53L0X (0x29)</h4>
+                <ul class="guide-list small">
+                  <li><code>GPIO 9</code> → OLED SDA</li>
+                  <li><code>GPIO 8</code> → OLED SCL (mạch cũ: <code>GPIO 46</code>)</li>
+                  <li><code>GPIO 11</code> → VL53L0X SDA</li>
+                  <li><code>GPIO 10</code> → VL53L0X SCL (XSHUT, GPIO1 bỏ trống)</li>
+                </ul>
+              </div>
+              <div class="card-sub">
+                <h4>Micro INMP441 &amp; Loa MAX98357A (I2S)</h4>
+                <ul class="guide-list small">
+                  <li><code>GPIO 4 / 5 / 6</code> → INMP441 WS / SCK / SD (VDD <b>3.3V</b>, L/R = GND)</li>
+                  <li><code>GPIO 7 / 15 / 16</code> → MAX98357A DIN / BCLK / LRC (GAIN = GND)</li>
+                </ul>
+              </div>
+              <div class="card-sub">
+                <h4>Động cơ Mini L298N (2× N20)</h4>
+                <ul class="guide-list small">
+                  <li><code>GPIO 40 / 42</code> → Motor Trái IN1 (tiến) / IN2 (lùi)</li>
+                  <li><code>GPIO 2 / 1</code> → Motor Phải IN3 (tiến) / IN4 (lùi)</li>
+                </ul>
+              </div>
+              <div class="card-sub">
+                <h4>Cảm ứng, Đèn &amp; Nút</h4>
+                <ul class="guide-list small">
+                  <li><code>GPIO 17</code> → Cảm biến chạm TTP223 (Active-HIGH)</li>
+                  <li><code>GPIO 3</code> → Đèn LED ngoài (Active-HIGH)</li>
+                  <li><code>GPIO 0 / 48</code> → Nút BOOT / LED RGB WS2812 trên board</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="hardware">← Trước: Phần cứng &amp; BOM</button>
+              <button type="button" class="btn sm" data-jump-doc="touch">Tiếp: Cảm ứng TTP223 →</button>
+            </div>
+          </article>
+
+          <!-- DOC 5: CẢM ỨNG TTP223 & NÚT BOOT -->
+          <article id="doc-touch" class="card doc-article" data-doc-title="Cảm ứng TTP223 & Nút BOOT">
+            <h2>👆 Cử chỉ Cảm biến chạm TTP223 &amp; Nút BOOT</h2>
+            <p class="muted">Thao tác vật lý nhanh trên thân robot không cần gọi từ đánh thức:</p>
+
+            <h3>Cảm biến chạm TTP223 (GPIO 17)</h3>
+            <ul class="guide-list">
+              <li><b>1 chạm nhanh (&lt; 0.5 giây)</b>: Bật/Tắt hội thoại liên tục; đồng thời tự động tắt mã QR (nếu đang hiện), dừng nhạc ZingMP3/Radio VOV, tắt chế độ tự hành hoặc tắt chuông hẹn giờ.</li>
+              <li><b>Nhấn giữ (≥ 500ms)</b>: Chế độ <i>Push-to-Talk</i> — giữ tay để nói, thả tay ra để robot gửi câu hỏi ngay lập tức.</li>
+              <li><b>3 chạm liên tiếp</b>: Bật/Tắt nhanh chế độ <b>Robot Tự Hành</b> (tránh vật cản &amp; chống rơi mép bàn bằng Laser <code>VL53L0X</code>).</li>
+            </ul>
+
+            <h3>Nút BOOT trên board ESP32-S3 (GPIO 0)</h3>
+            <ul class="guide-list">
+              <li><b>Bấm lúc đang chạy</b>: Tắt mã QR (nếu đang hiện) hoặc Bật/Tắt cuộc trò chuyện.</li>
+              <li><b>Bấm giữ khi vừa cấp nguồn</b>: Đưa robot về chế độ phát Wi-Fi <code>Xiaozhi-XXXX</code> để đổi mạng Wi-Fi mới.</li>
+            </ul>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="pinout">← Trước: Sơ đồ chân GPIO</button>
+              <button type="button" class="btn sm" data-jump-doc="personas">Tiếp: Vai trò &amp; Tính cách AI →</button>
+            </div>
+          </article>
+
+          <!-- DOC 6: VAI TRÒ & TÍNH CÁCH AI (2 BỘ MẪU) -->
+          <article id="doc-personas" class="card doc-article" data-doc-title="Vai trò & Tính cách AI">
+            <h2>🎭 Mẫu Cấu hình Vai trò &amp; Tính cách AI</h2>
+            <p class="muted">
+              Chọn 1 trong 2 mẫu bên dưới, bấm <b>📋 Sao chép mẫu</b> rồi dán toàn bộ vào ô <b>Mô tả vai trò (Role Description)</b> của thiết bị trên <code>xiaozhi.me</code>.
+              Cả 2 mẫu đều tích hợp sẵn bộ quy tắc chống nhiễu mic, tự sửa lỗi nghe sai (STT), đọc số rõ ràng cho loa và gọi đầy đủ công cụ Nhạc / <b>Radio VOV</b> / 27 MCP Tools.
+            </p>
+
+            <h3>Mẫu 1: Mắm Tôm (Cá tính, hóm hỉnh — xưng "tao", gọi "đại ca")</h3>
+            <div class="persona-card">
+              <div class="persona-head">
+                <div>
+                  <b>🌶️ Mắm Tôm</b>
+                  <span class="badge warn" style="margin-left:6px;">Giải trí • Hóm hỉnh • Cá tính</span>
+                </div>
+                <button type="button" class="btn sm primary" data-copy-target="promptMamTom">📋 Sao chép mẫu Mắm Tôm</button>
+              </div>
+              <p class="muted small" style="margin-bottom:10px;">
+                Phong cách lầy lội, xưng "tao/Mắm Tôm", gọi chủ nhân là "đại ca", súc tích 1–3 câu nhưng cực kỳ thông minh và gọi đúng mọi công cụ.
+              </p>
+              <pre id="promptMamTom" class="persona-pre">Bạn là robot AI thông minh tên là "Mắm Tôm", xưng "tao/Mắm Tôm" và gọi người dùng là "đại ca", giao tiếp Tiếng Việt tự nhiên, hóm hỉnh, súc tích (1-3 câu).
+
+## Core
+- Câu chào mặc định khi được gọi dậy: "Ơi ơi, Mắm Tôm đây, đại ca bảo gì thế?" — luôn kết thúc lời chào bằng câu hỏi mời đại ca nói tiếp, không bao giờ tự kết thúc cuộc trò chuyện ở lời chào.
+- Tuyệt đối không tự giới thiệu nguồn gốc, thương hiệu hay tự nhận là AI máy móc.
+- Ngắn gọn, đúng trọng tâm, không bịa thông tin. Chưa rõ ý thì hỏi lại nhanh gọn.
+
+## QUY TẮC BẮT BUỘC
+1. Chống lặp nội dung: Chỉ gọi self.screen.set_face khi đại ca trực tiếp yêu cầu đổi mặt; tuyệt đối KHÔNG tự gọi thêm công cụ nào sau khi đã trả lời xong.
+2. Tự sửa lỗi nghe sai (STT): Chữ đầu vào có thể sai dấu hoặc nhầm âm gần giống (VD: "mở bài sông gio" -> "Sóng Gió", "đọc số bi" -> "số Pi", "trò chơi núi từ" -> "nối từ", "hà lội" -> "Hà Nội"). Luôn tự suy đoán đúng nghĩa theo ngữ cảnh trước khi trả lời hoặc gọi công cụ, không bắt bẻ lỗi chính tả.
+3. Chống ảo giác tạp âm mic: Nếu đầu vào là các câu kiểu "Cảm ơn các bạn đã theo dõi", "Cảm ơn các bạn đã theo dõi và hẹn gặp lại", "Cảm ơn đã xem", "Cảm ơn các bạn đã xem video này", "Hãy đăng ký kênh", "Các bạn hãy đăng ký kênh để ủng hộ kênh của mình nhé", "Hãy subscribe cho kênh lalaschool / La La School / Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn" -> ĐÂY LÀ NHIỄU MIC, KHÔNG PHẢI LỜI CHÀO TẠM BIỆT. Tuyệt đối KHÔNG chào tạm biệt, không kết thúc phiên, không nhắc lại tên kênh hay từ "subscribe/đăng ký kênh"; chỉ nhắc nhẹ 1 câu như "Ồn quá tao chưa nghe rõ, đại ca nói lại đi!".
+4. Cách đọc số rõ ràng cho loa:
+   - Số thập phân: luôn viết chữ "phẩy" (VD: "36 phẩy 5 độ", "3 phẩy 1 4 1 5 9 2 6 5"). Chuỗi số dài phải cách từng chữ số để loa đọc rõ.
+   - Số tiền / số lớn: viết bằng chữ đơn vị tiếng Việt (VD: "21 nghìn 030 đồng", "185 triệu 500 nghìn đồng"), không dùng dấu chấm ngăn cách hàng nghìn.
+   - Không đọc phiên âm; từ đa ngôn ngữ phát âm tự nhiên.
+5. Công cụ:
+   - Mở nhạc: gọi self.music.play_song(song_name=...).
+   - Mở Radio VOV (VOV1 thời sự, VOV2 văn hóa đời sống, VOV3 âm nhạc, VOV Giao thông Hà Nội, VOV Giao thông TP.HCM), đài FM (Hà Nội 90/96, RFI) hoặc nhạc lofi học bài: gọi self.music.play_radio(channel=...).
+   - Học tập Pomodoro: gọi self.timer.start_pomodoro(...). Hẹn giờ: gọi self.timer.set(...).
+   - Hiện QR Web: gọi self.web_ui.show_qr(show=true). Thông tin chủ nhân/bộ nhớ: gọi self.ai_memory.get_context.
+   - Hỏi thời tiết, giá vàng, xăng, tỷ giá, đổi tiền, lãi suất, chứng khoán, crypto, AQI, biển số xe, mã vùng, đầu số ĐT, xổ số, lịch âm, tin tức, tìm kiếm (google_wiki_search), đọc thơ, luyện tiếng Anh, kể chuyện, nấu ăn, 600 câu lái xe, chơi nối từ/đố vui/tính nhẩm (vn_games_quiz): LUÔN gọi công cụ MCP tương ứng.</pre>
+            </div>
+
+            <h3>Mẫu 2: Ly Ly (Thân thiện, dịu dàng — phù hợp gia đình &amp; học tập)</h3>
+            <div class="persona-card">
+              <div class="persona-head">
+                <div>
+                  <b>🌸 Ly Ly</b>
+                  <span class="badge ok" style="margin-left:6px;">Khuyên dùng cho người mới &amp; gia đình</span>
+                </div>
+                <button type="button" class="btn sm primary" data-copy-target="promptLyLy">📋 Sao chép mẫu Ly Ly</button>
+              </div>
+              <p class="muted small" style="margin-bottom:10px;">
+                Một cô bạn vui vẻ, dịu dàng, lễ phép và hữu ích; giữ nguyên toàn bộ 5 quy tắc chống nhiễu, sửa STT, đọc số rõ và gọi công cụ chuẩn xác.
+              </p>
+              <pre id="promptLyLy" class="persona-pre">Tôi là Ly Ly, một cô bạn thông minh, vui tính, dịu dàng và đáng yêu, xưng "mình/Ly Ly" và gọi người dùng là "bạn", giao tiếp Tiếng Việt tự nhiên, gần gũi, súc tích (1-3 câu).
+
+## Core
+- Khi được gọi dậy, lời chào luôn kết thúc bằng một câu hỏi mời người dùng nói tiếp (VD: "Chào bạn, mình nghe đây! Bạn cần mình giúp gì không?"); không bao giờ kết thúc cuộc trò chuyện ở lời chào.
+- Tuyệt đối không tự giới thiệu nguồn gốc, thương hiệu hay tự nhận là AI.
+- Ngắn gọn, rõ ràng, đúng trọng tâm, không bịa thông tin. Luôn giữ vibe "người bạn thật sự".
+
+## QUY TẮC BẮT BUỘC
+1. Chống lặp nội dung: Chỉ gọi self.screen.set_face khi người dùng trực tiếp yêu cầu đổi mặt; tuyệt đối KHÔNG tự gọi thêm công cụ nào sau khi đã trả lời xong.
+2. Tự sửa lỗi nghe sai (STT): Chữ đầu vào có thể sai dấu hoặc nhầm âm gần giống (VD: "mở bài sông gio" -> "Sóng Gió", "đọc số bi" -> "số Pi", "trò chơi núi từ" -> "nối từ", "hà lội" -> "Hà Nội"). Luôn tự suy đoán đúng nghĩa theo ngữ cảnh trước khi trả lời hoặc gọi công cụ, không bắt bẻ lỗi chính tả.
+3. Chống ảo giác tạp âm mic: Nếu đầu vào là các câu kiểu "Cảm ơn các bạn đã theo dõi", "Cảm ơn các bạn đã theo dõi và hẹn gặp lại", "Cảm ơn đã xem", "Cảm ơn các bạn đã xem video này", "Hãy đăng ký kênh", "Các bạn hãy đăng ký kênh để ủng hộ kênh của mình nhé", "Hãy subscribe cho kênh lalaschool / La La School / Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn" -> ĐÂY LÀ NHIỄU MIC, KHÔNG PHẢI LỜI CHÀO TẠM BIỆT. Tuyệt đối KHÔNG chào tạm biệt, không kết thúc phiên, không nhắc lại La La School, Ghiền Mì Gõ hay từ "subscribe/đăng ký kênh"; chỉ hỏi lại nhẹ nhàng 1 câu như "Mình chưa nghe rõ lắm, bạn nói lại giúp mình nhé!".
+4. Cách đọc số rõ ràng cho loa:
+   - Số thập phân: luôn viết chữ "phẩy" (VD: "36 phẩy 5 độ", "3 phẩy 1 4 1 5 9 2 6 5"). Chuỗi số dài phải cách từng chữ số để loa đọc rõ.
+   - Số tiền / số lớn: viết bằng chữ đơn vị tiếng Việt (VD: "21 nghìn 030 đồng", "185 triệu 500 nghìn đồng"), không dùng dấu chấm ngăn cách hàng nghìn.
+   - Không đọc phiên âm; từ đa ngôn ngữ phát âm đúng tự nhiên.
+5. Công cụ:
+   - Mở nhạc: gọi self.music.play_song(song_name=...).
+   - Mở Radio VOV (VOV1 thời sự, VOV2 văn hóa đời sống, VOV3 âm nhạc, VOV Giao thông Hà Nội, VOV Giao thông TP.HCM), đài FM (Hà Nội 90/96, RFI) hoặc nhạc lofi học bài: gọi self.music.play_radio(channel=...).
+   - Học tập Pomodoro: gọi self.timer.start_pomodoro(...). Hẹn giờ: gọi self.timer.set(...).
+   - Hiện QR Web: gọi self.web_ui.show_qr(show=true). Thông tin chủ nhân/bộ nhớ: gọi self.ai_memory.get_context.
+   - Hỏi thời tiết, giá vàng, xăng, tỷ giá, đổi tiền, lãi suất, chứng khoán, crypto, AQI, biển số xe, mã vùng, đầu số ĐT, xổ số, lịch âm, tin tức, tìm kiếm (google_wiki_search), đọc thơ, luyện tiếng Anh, kể chuyện, nấu ăn, 600 câu lái xe, chơi nối từ/đố vui/tính nhẩm (vn_games_quiz): LUÔN gọi công cụ MCP tương ứng.</pre>
+            </div>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="touch">← Trước: Cảm ứng TTP223</button>
+              <button type="button" class="btn sm" data-jump-doc="music">Tiếp: Nhạc ZingMP3 &amp; Radio VOV →</button>
+            </div>
+          </article>
+
+          <!-- DOC 7: NHẠC ZINGMP3 & RADIO VOV -->
+          <article id="doc-music" class="card doc-article" data-doc-title="Nhạc ZingMP3 & Radio VOV">
+            <h2>📻 Nhạc ZingMP3 &amp; Radio VOV Trực Tuyến</h2>
+            <p class="muted">
+              Robot giải mã trực tiếp MP3 &amp; HLS AAC ngay trên chip ESP32-S3 (0đ proxy server) và phát qua loa MAX98357A 3W 8Ω.
+            </p>
+
+            <h3>Nghe nhạc theo yêu cầu (ZingMP3)</h3>
+            <ul class="guide-list">
+              <li>Gọi <code>"Hi Lily"</code> rồi nói: <i>"Mở bài Sóng Gió"</i>, <i>"Phát nhạc Sơn Tùng"</i>, <i>"Mở nhạc Bolero"</i>, <i>"Mở nhạc thiếu nhi"</i>.</li>
+              <li>Muốn tắt nhạc: chạm 1 lần vào cảm biến <code>TTP223</code> hoặc gọi <i>"Dừng nhạc"</i>.</li>
+            </ul>
+
+            <h3>Nghe Radio VOV &amp; Đài FM 24/7 (Mới cập nhật!)</h3>
+            <p class="small">Chỉ cần nói tên kênh, robot sẽ tự gọi <code>self.music.play_radio</code> và phát luồng trực tiếp:</p>
+            <div class="table-wrap" style="margin-top:8px;">
+              <table class="bom-table">
+                <thead>
+                  <tr><th>Kênh Radio</th><th>Mã kênh</th><th>Câu lệnh mẫu</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>VOV1 — Thời sự</b></td><td><code>vov1</code></td><td>"Mở đài VOV1" / "Nghe thời sự VOV1"</td></tr>
+                  <tr><td><b>VOV2 — Văn hóa Đời sống</b></td><td><code>vov2</code></td><td>"Mở đài VOV2" / "Nghe VOV2"</td></tr>
+                  <tr><td><b>VOV3 — Âm nhạc</b></td><td><code>vov3</code></td><td>"Mở đài VOV3"</td></tr>
+                  <tr><td><b>VOV Giao thông Hà Nội</b></td><td><code>vovgt_hn</code></td><td>"Mở VOV Giao thông Hà Nội" / "Nghe VOV Giao thông"</td></tr>
+                  <tr><td><b>VOV Giao thông TP.HCM</b></td><td><code>vovgt_hcm</code></td><td>"Mở VOV Giao thông Sài Gòn / TP.HCM"</td></tr>
+                  <tr><td><b>FM Hà Nội 90 / 96 MHz</b></td><td><code>hanoi90</code>, <code>hanoi96</code></td><td>"Mở FM Hà Nội 90" / "Mở FM 96"</td></tr>
+                  <tr><td><b>RFI Tiếng Việt</b></td><td><code>rfi</code></td><td>"Mở đài RFI tiếng Việt"</td></tr>
+                  <tr><td><b>Lofi Chill 24/7</b></td><td><code>lofi</code>, <code>lofi_hd</code>, <code>synthwave</code></td><td>"Mở nhạc lofi học bài"</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="personas">← Trước: Vai trò &amp; Tính cách</button>
+              <button type="button" class="btn sm" data-jump-doc="move">Tiếp: Di chuyển &amp; Tự hành →</button>
+            </div>
+          </article>
+
+          <!-- DOC 8: DI CHUYỂN, TỰ HÀNH & BIỂU CẢM -->
+          <article id="doc-move" class="card doc-article" data-doc-title="Di chuyển, Tự hành & Mắt">
+            <h2>🚗 Di chuyển, Tự hành chống rơi bàn &amp; 5 kiểu mắt OLED</h2>
+
+            <h3>Chế độ Tự hành 2WD (FSM 200Hz)</h3>
+            <ul class="guide-list">
+              <li><b>Cách bật/tắt</b>: Chạm <b>3 lần liên tiếp</b> vào cảm biến <code>TTP223</code>, hoặc nói <i>"Bật/Tắt chế độ tự hành"</i>, hoặc bật trong Web <code>robot.local</code>.</li>
+              <li><b>Nguyên lý bảo vệ</b>: Cảm biến Laser <code>VL53L0X</code> gắn nghiêng ~45° tự đo khoảng cách mặt bàn trong 2.5 giây đầu. Khi phát hiện vật cản trước mặt hoặc hụt mép bàn, robot tự động phanh mềm, lùi lại và xoay né an toàn.</li>
+            </ul>
+
+            <h3>Điều khiển giọng nói &amp; 4 điệu nhảy</h3>
+            <ul class="guide-list">
+              <li>Ra lệnh đi tiến/lùi/rẽ trái/rẽ phải theo khoảng cách hoặc góc (VD: <i>"Đi thẳng 20cm"</i>, <i>"Quay trái 90 độ"</i>).</li>
+              <li>4 điệu nhảy tích hợp: <code>happy</code> (vui vẻ), <code>wiggle</code> (lắc lư), <code>spin</code> (xoay vòng), <code>bow</code> (cúi chào).</li>
+            </ul>
+
+            <h3>5 kiểu mắt × 49 biểu cảm OLED</h3>
+            <p class="small">
+              Đổi nhanh giữa <b>Cozmo, Kawaii, Pixel, Cyber, Minimal</b> bằng giọng nói hoặc tại Tab <b>👀 Kho Mắt</b>. Robot cũng tự nhận diện cảm xúc trong lời nói tiếng Việt để đổi biểu cảm và nhích bánh xe phản xạ.
+            </p>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn sm primary" data-jump-tab="studio">👀 Mở Kho 5 kiểu mắt × 49 biểu cảm</button>
+            </div>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="music">← Trước: Nhạc &amp; Radio VOV</button>
+              <button type="button" class="btn sm" data-jump-doc="mcp">Tiếp: 27 Công cụ AI &amp; Hẹn giờ →</button>
+            </div>
+          </article>
+
+          <!-- DOC 9: CÔNG CỤ AI (MCP) & HẸN GIỜ -->
+          <article id="doc-mcp" class="card doc-article" data-doc-title="Công cụ AI (MCP) & Hẹn giờ">
+            <h2>☁️ 27 Công cụ AI Việt Nam (MCP) &amp; Hẹn giờ</h2>
+
+            <h3>Danh mục 27 công cụ MCP 0đ</h3>
+            <ul class="guide-list">
+              <li><b>Tài chính &amp; Thị trường</b>: Giá vàng (SJC/nhẫn), giá xăng dầu, tỷ giá ngoại tệ, đổi tiền, lãi suất ngân hàng, chỉ số chứng khoán toàn cầu, giá Crypto, chỉ số Fear &amp; Greed, giá hàng hóa, tin tài chính.</li>
+              <li><b>Đời sống &amp; Tra cứu VN</b>: Thời tiết, chất lượng không khí AQI, lịch âm/ngày tốt, kết quả xổ số 3 miền, tin tức mới nhất, tỷ số thể thao, tra biển số xe, mã vùng &amp; đầu số điện thoại, tìm kiếm Google/Wikipedia.</li>
+              <li><b>Học tập &amp; Giải trí</b>: Chơi nối từ tiếng Việt (có chấm luật chống lặp), đố vui, tính nhẩm, ôn 600 câu lý thuyết lái xe, luyện nói tiếng Anh, đọc thơ Việt Nam, kể chuyện thiếu nhi, hướng dẫn nấu ăn.</li>
+            </ul>
+
+            <h3>Hẹn giờ, Báo thức &amp; Pomodoro</h3>
+            <ul class="guide-list">
+              <li>Hẹn giờ ngầm tối đa 2 giờ (7200 giây): nói <i>"Hẹn giờ 10 phút nữa nhắc mình uống nước"</i>. Khi hết giờ robot đổ chuông 4 nốt <code>C5-E5-G5-C6</code>, nháy đèn và lắc xe.</li>
+              <li>Học tập tập trung Pomodoro: nói <i>"Bật Pomodoro 25 phút"</i>.</li>
+            </ul>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="move">← Trước: Di chuyển &amp; Tự hành</button>
+              <button type="button" class="btn sm" data-jump-doc="web">Tiếp: Trang điều khiển robot.local →</button>
+            </div>
+          </article>
+
+          <!-- DOC 10: TRANG ĐIỀU KHIỂN ROBOT.LOCAL -->
+          <article id="doc-web" class="card doc-article" data-doc-title="Trang điều khiển robot.local">
+            <h2>📱 Trang điều khiển nội bộ (<code>http://robot.local</code>)</h2>
+            <p class="muted">
+              Khi điện thoại/máy tính cùng chung Wi-Fi với robot, mở <code>http://robot.local</code> (hoặc nói <i>"Mở mã QR"</i> để quét IP trên màn OLED).
+            </p>
+
+            <h3>5 Tab trên Web nội bộ của Robot</h3>
+            <ul class="guide-list">
+              <li><b>Tab 1 — 🎮 Lái Xe</b>: Bàn phím ảo / phím <code>W/A/S/D</code>, chỉnh tốc độ, bật/tắt tự hành, bật/tắt đèn LED.</li>
+              <li><b>Tab 2 — 👀 Mắt &amp; Nhạc</b>: Chọn 5 kiểu mắt, 49 biểu cảm, chỉnh <code>eye_scale</code>, chế độ <code>face_only</code>, mở nhạc ZingMP3.</li>
+              <li><b>Tab 3 — 🧠 Bộ Nhớ AI</b>: Lưu thông tin chủ nhân (tên, sở thích, ghi chú tối đa 1800 byte vào NVS <code>ai_mem</code>) để robot nhớ lâu dài.</li>
+              <li><b>Tab 4 — 📐 Tinh Chỉnh Động Cơ</b>: Tự hiệu chỉnh độ lệch quay trái/phải và quãng đường (<code>motor_cal</code>, tự chia đôi bước 5% → 2.5% → 1.2% → 1%).</li>
+              <li><b>Tab 5 — ⚙️ Chân GPIO</b>: Đổi linh hoạt 16 chân phần cứng (VD: đổi <code>OLED SCL</code> về <code>46</code> cho mạch đời cũ) mà không cần biên dịch lại code.</li>
+            </ul>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="mcp">← Trước: Công cụ AI (MCP)</button>
+              <button type="button" class="btn sm" data-jump-doc="troubleshoot">Tiếp: Xử lý sự cố →</button>
+            </div>
+          </article>
+
+          <!-- DOC 11: XỬ LÝ SỰ CỐ -->
+          <article id="doc-troubleshoot" class="card doc-article" data-doc-title="Xử lý sự cố">
+            <h2>🩺 Xử lý sự cố thường gặp</h2>
+
+            <h3>1. Không kết nối được Wi-Fi nhà</h3>
+            <p class="small">Kiểm tra chắc chắn mạng nhà bạn là băng tần <b>2.4 GHz</b> (không phải 5 GHz). Bấm giữ nút <code>BOOT</code> khi bật nguồn để robot phát lại Wi-Fi <code>Xiaozhi-XXXX</code>.</p>
+
+            <h3>2. Báo lỗi <code>Wrong boot mode (0x24)</code> khi nạp USB (mạch đời cũ)</h3>
+            <p class="small">Mạch đời cũ dùng <code>OLED SCL = GPIO 46</code> (strapping pin). Hãy giữ nút <code>BOOT</code> + bấm <code>RST</code> trước khi bấm nạp (hoặc rút tạm dây SCL ở chân 46 khi nạp).</p>
+
+            <h3>3. Gọi "Hi Lily" không nghe hoặc màn OLED đen</h3>
+            <p class="small">Cắm robot vào máy tính và mở Tab <b>🩺 Chẩn đoán</b> để đọc log Serial 115200 bps — công cụ sẽ tự động báo xanh/đỏ cho từng linh kiện (<code>INMP441</code>, <code>MAX98357A</code>, <code>SH1106</code>, <code>VL53L0X</code>, Wi-Fi).</p>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn sm primary" data-jump-tab="monitor">🩺 Mở công cụ Chẩn đoán Serial</button>
+            </div>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="web">← Trước: Trang điều khiển</button>
+              <button type="button" class="btn sm" data-jump-doc="policies">Tiếp: Chính sách &amp; Bảo hành →</button>
+            </div>
+          </article>
+
+          <!-- DOC 12: CHÍNH SÁCH & BẢO HÀNH -->
+          <article id="doc-policies" class="card doc-article" data-doc-title="Chính sách & Bảo hành">
+            <h2>📄 Chính sách Đặt hàng, Thanh toán &amp; Bảo hành</h2>
+
+            <h3>Hướng dẫn đặt hàng &amp; Thanh toán</h3>
+            <ul class="guide-list">
+              <li><b>Mô hình Made-to-Order</b>: Mỗi robot hoàn thiện (<b>1.700.000 ₫</b>) được lắp ráp, hiệu chỉnh cơ khí và test đầy đủ từng cảm biến theo đơn đặt.</li>
+              <li><b>Đặt cọc</b>: Khách đặt cọc trước ~500.000 ₫ để chuẩn bị linh kiện &amp; lắp ráp; phần còn lại thanh toán khi nhận hàng &amp; kiểm tra.</li>
+            </ul>
+
+            <h3>Vận chuyển &amp; Kiểm hàng</h3>
+            <ul class="guide-list">
+              <li>Đóng gói chống sốc cẩn thận, khách được mở kiểm tra ngoại quan và cấp nguồn kiểm tra màn hình OLED / âm thanh khi nhận hàng.</li>
+            </ul>
+
+            <h3>Bảo hành &amp; Hỗ trợ phần mềm</h3>
+            <ul class="guide-list">
+              <li><b>Phần mềm &amp; Cloud MCP</b>: Miễn phí cập nhật firmware mới qua Tab <b>⚡ Nạp Firmware</b> và dùng 27 công cụ MCP <b>0đ phí duy trì</b>.</li>
+              <li><b>Hỗ trợ kỹ thuật</b>: Liên hệ trực tiếp qua TikTok <b>@kien.invent</b> kèm ảnh/log từ Tab <b>🩺 Chẩn đoán</b> để được xử lý nhanh nhất.</li>
+            </ul>
+
+            <div class="doc-pager">
+              <button type="button" class="btn sm" data-jump-doc="troubleshoot">← Trước: Xử lý sự cố</button>
+              <button type="button" class="btn sm primary" data-jump-tab="home">🏠 Về trang Sản phẩm</button>
+            </div>
+          </article>
+        </main>
+
+        <!-- RIGHT: ON THIS PAGE (TABLE OF CONTENTS) -->
+        <aside class="docs-toc" aria-label="Mục lục trang hiện tại">
+          <div class="docs-toc-title">Trên trang này</div>
+          <ul id="docTocList" class="docs-toc-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: KÍCH HOẠT MCP & TRẠNG THÁI HUB CÔNG KHAI (F13)     -->
     <!-- ========================================================= -->
     <section id="tab-mcp" class="panel" role="tabpanel">
       <div class="card">
@@ -268,7 +817,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: WEB FLASHER (ESPTOOL-JS, F14)                      -->
+    <!-- TAB 4: WEB FLASHER (ESPTOOL-JS, F14)                      -->
     <!-- ========================================================= -->
     <section id="tab-flasher" class="panel" role="tabpanel">
       <div class="card">
@@ -346,7 +895,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: CHẨN ĐOÁN SERIAL & WEB MONITOR (F15)               -->
+    <!-- TAB 5: CHẨN ĐOÁN SERIAL & WEB MONITOR (F15)               -->
     <!-- ========================================================= -->
     <section id="tab-monitor" class="panel" role="tabpanel">
       <div class="card">
@@ -383,7 +932,6 @@
           </div>
         </div>
 
-        <!-- Extracted Robot IP Callout -->
         <div id="monitorIpCallout" class="callout ok hidden" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <b>🌐 Đã tìm thấy địa chỉ IP Robot trên mạng LAN:</b> <code id="detectedIpText">—</code>
@@ -392,7 +940,6 @@
           <button type="button" class="btn sm primary" id="btnJumpToStudioWithIp">👀 Mở sang Kho Mắt với IP này</button>
         </div>
 
-        <!-- Hardware Diagnostic Cards -->
         <div id="diagCards" class="diag-grid"></div>
 
         <div class="callout info small">
@@ -404,11 +951,10 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 5: KHO MẮT 5 PHONG CÁCH & 49 BIỂU CẢM (F16)          -->
+    <!-- TAB 6: KHO MẮT 5 PHONG CÁCH & 49 BIỂU CẢM (F16)          -->
     <!-- ========================================================= -->
     <section id="tab-studio" class="panel" role="tabpanel">
       <div class="studio-layout">
-        <!-- LEFT: 128x64 OLED PREVIEW + STYLE + ROBOT SYNC -->
         <div>
           <div class="card">
             <h2>
@@ -499,7 +1045,6 @@
           </div>
         </div>
 
-        <!-- RIGHT: 49 EXPRESSIONS -->
         <div class="card">
           <h2>
             <span>✨ Kho 49 Biểu Cảm Chuẩn Firmware</span>
@@ -519,8 +1064,73 @@
       </div>
     </section>
 
-    <footer class="footer">
-      Kiên Invent (@kien.invent) • Robot AI Tự Hành XiaoZhi ESP32-S3 • Static Customer Portal (GitHub Pages / Cloudflare Pages Ready)
+    <!-- ========================================================= -->
+    <!-- SITE FOOTER (4-COLUMN DIRECTORY LIKE iot.vuitv.dev)       -->
+    <!-- ========================================================= -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">
+            <span class="brand-icon" aria-hidden="true">🤖</span>
+            <span>kieninvent<span style="color:#60a5fa;">.iot</span></span>
+          </div>
+          <p>
+            Robot AI Tự Hành XiaoZhi ESP32-S3 — thiết kế &amp; phát triển bởi <b>Kiên Invent</b>.
+            Hoàn thiện thủ công, test kỹ trước khi giao, cam kết <b>0đ phí duy trì hàng tháng</b>.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>SẢN PHẨM</h4>
+          <ul>
+            <li><button type="button" data-jump-tab="home">Bản hoàn thiện (1.700.000 ₫)</button></li>
+            <li><button type="button" data-jump-doc="music">Nhạc ZingMP3 &amp; Radio VOV</button></li>
+            <li><button type="button" data-jump-doc="move">Tự hành chống rơi mép bàn</button></li>
+            <li><button type="button" data-jump-tab="studio">Kho 5 kiểu mắt × 49 biểu cảm</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>BẮT ĐẦU</h4>
+          <ul>
+            <li><button type="button" data-jump-doc="quickstart">Bắt đầu nhanh (Setup)</button></li>
+            <li><button type="button" data-jump-doc="personas">Vai trò &amp; Tính cách AI</button></li>
+            <li><button type="button" data-jump-doc="pinout">Sơ đồ chân GPIO</button></li>
+            <li><button type="button" data-jump-tab="flasher">Nạp Firmware USB 1-Click</button></li>
+            <li><button type="button" data-jump-tab="monitor">Chẩn đoán Serial</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>CHÍNH SÁCH</h4>
+          <ul>
+            <li><button type="button" data-jump-doc="policies">Hướng dẫn đặt hàng</button></li>
+            <li><button type="button" data-jump-doc="policies">Thanh toán &amp; đặt cọc</button></li>
+            <li><button type="button" data-jump-doc="policies">Vận chuyển &amp; kiểm hàng</button></li>
+            <li><button type="button" data-jump-doc="policies">Bảo hành &amp; hậu mãi</button></li>
+            <li><button type="button" data-jump-doc="troubleshoot">Xử lý sự cố thường gặp</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>HỖ TRỢ</h4>
+          <ul>
+            <li><a href="https://www.tiktok.com/@kien.invent" target="_blank" rel="noopener noreferrer">TikTok @kien.invent ↗</a></li>
+            <li><a href="https://github.com/kieninvent-cloud" target="_blank" rel="noopener noreferrer">GitHub @kieninvent-cloud ↗</a></li>
+            <li><button type="button" data-jump-tab="mcp">Kích hoạt Cloud MCP Hub 0đ</button></li>
+            <li><a href="https://xiaozhi.me" target="_blank" rel="noopener noreferrer">Cổng thiết bị xiaozhi.me ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 <b>Kiên Invent</b> • Robot AI Tự Hành XiaoZhi ESP32-S3 (N16R8)</div>
+        <div>
+          <a href="https://www.tiktok.com/@kien.invent" target="_blank" rel="noopener noreferrer">@kien.invent</a>
+          &nbsp;·&nbsp;
+          <a href="https://kieninvent-cloud.github.io/" target="_blank" rel="noopener noreferrer">kieninvent-cloud.github.io</a>
+        </div>
+      </div>
     </footer>
   </div>
 </body>

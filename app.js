@@ -254,7 +254,7 @@
   }
 
   // =========================================================================
-  // 5. NAVIGATION & CAPABILITY CHECKS
+  // 5. NAVIGATION, DOCS TREE, TOC & CAPABILITY CHECKS
   // =========================================================================
   function switchTab(tabName) {
     appState.activeTab = tabName;
@@ -266,6 +266,130 @@
     document.querySelectorAll(".panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tabName}`);
     });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function buildDocToc(articleEl) {
+    const tocList = $("docTocList");
+    if (!tocList || !articleEl) return;
+    tocList.innerHTML = "";
+    const headings = articleEl.querySelectorAll("h2, h3");
+    headings.forEach((h, idx) => {
+      if (!h.id) {
+        h.id = `${articleEl.id}-sec-${idx}`;
+      }
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent.trim();
+      if (h.tagName === "H3") a.className = "toc-sub";
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        h.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      li.appendChild(a);
+      tocList.appendChild(li);
+    });
+  }
+
+  function switchDoc(docId, openDocsTab = true) {
+    if (openDocsTab && appState.activeTab !== "docs") {
+      switchTab("docs");
+    }
+    let activeArticle = null;
+    document.querySelectorAll(".doc-article").forEach((art) => {
+      const match = art.id === `doc-${docId}`;
+      art.classList.toggle("active", match);
+      if (match) activeArticle = art;
+    });
+    document.querySelectorAll(".doc-nav-btn").forEach((btn) => {
+      const match = btn.dataset.doc === docId;
+      btn.classList.toggle("active", match);
+      if (match) {
+        const grp = btn.closest(".doc-group");
+        if (grp) grp.classList.remove("collapsed");
+      }
+    });
+    if (activeArticle) {
+      buildDocToc(activeArticle);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initDocsAndShortcuts() {
+    // Collapsible doc groups
+    document.querySelectorAll(".doc-group-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const grp = btn.closest(".doc-group");
+        if (!grp) return;
+        const collapsed = grp.classList.toggle("collapsed");
+        btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      });
+    });
+
+    // Doc nav buttons
+    document.querySelectorAll(".doc-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchDoc(btn.dataset.doc, false));
+    });
+
+    // Cross-links: jump to tab or jump to specific doc page
+    document.querySelectorAll("[data-jump-tab]").forEach((el) => {
+      el.addEventListener("click", () => switchTab(el.dataset.jumpTab));
+    });
+    document.querySelectorAll("[data-jump-doc]").forEach((el) => {
+      el.addEventListener("click", () => switchDoc(el.dataset.jumpDoc, true));
+    });
+
+    // Doc sidebar search filter
+    const searchInput = $("docSearchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        document.querySelectorAll(".doc-group").forEach((grp) => {
+          let visibleCount = 0;
+          grp.querySelectorAll(".doc-nav-btn").forEach((btn) => {
+            const art = $(`doc-${btn.dataset.doc}`);
+            const hay = `${btn.textContent} ${art ? art.textContent : ""}`.toLowerCase();
+            const show = !q || hay.includes(q);
+            btn.style.display = show ? "" : "none";
+            if (show) visibleCount++;
+          });
+          grp.style.display = visibleCount > 0 ? "" : "none";
+          if (q && visibleCount > 0) grp.classList.remove("collapsed");
+        });
+      });
+    }
+
+    // 1-click Copy buttons for Persona prompts
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = $(btn.dataset.copyTarget);
+        if (!target) return;
+        const text = target.textContent || "";
+        const origLabel = btn.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          btn.textContent = "✅ Đã sao chép!";
+          setTimeout(() => { btn.textContent = origLabel; }, 1800);
+        } catch (_) {
+          btn.textContent = "⚠️ Copy thủ công";
+          setTimeout(() => { btn.textContent = origLabel; }, 1800);
+        }
+      });
+    });
+
+    // Build initial TOC for default doc article
+    const initialArt = document.querySelector(".doc-article.active");
+    if (initialArt) buildDocToc(initialArt);
   }
 
   function updateSerialSupportUi() {
@@ -2291,11 +2415,14 @@
   // 10. INITIALIZATION & EVENT WIRING
   // =========================================================================
   function init() {
-    // Tabs
+    // Tabs & Docs Tree
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
-    $("btnGoMcpTab").addEventListener("click", () => switchTab("mcp"));
+    if ($("btnGoMcpTab")) {
+      $("btnGoMcpTab").addEventListener("click", () => switchTab("mcp"));
+    }
+    initDocsAndShortcuts();
 
     // Web Serial support
     updateSerialSupportUi();
