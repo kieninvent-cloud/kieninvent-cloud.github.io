@@ -7,6 +7,8 @@
   const DEFAULT_HUB_URL = "https://xiaozhi-robot-server.onrender.com";
   const DEFAULT_ROBOT_URL = "http://robot.local";
   const DEFAULT_FIRMWARE_URL = "./firmware/xiaozhi-robot-cloud-16mb.bin";
+  const UPGRADE_PC_APP_URL = "./firmware/xiaozhi-pc-upgrade-app.bin";
+  const UPGRADE_OTA_DATA_URL = "./firmware/ota_data_initial.bin";
 
   const LS_KEYS = {
     hubUrl: "xz_portal_hub_url",
@@ -403,8 +405,10 @@
       badge.innerHTML = `<span class="dot warn"></span>Không có Web Serial`;
     }
     $("flasherSerialWarn").classList.toggle("hidden", supported);
+    if ($("upgradeSerialWarn")) $("upgradeSerialWarn").classList.toggle("hidden", supported);
     $("monitorSerialWarn").classList.toggle("hidden", supported);
     $("btnStartFlash").disabled = !supported;
+    if ($("btnStartPcUpgrade")) $("btnStartPcUpgrade").disabled = !supported;
     $("btnMonitorConnect").disabled = !supported;
   }
 
@@ -816,6 +820,157 @@
       }
       appState.flashBusy = false;
       btn.disabled = !("serial" in navigator);
+      if ($("btnStartPcUpgrade")) $("btnStartPcUpgrade").disabled = !("serial" in navigator);
+    }
+  }
+
+  // =========================================================================
+  // 7B. TAB NÂNG CẤP TÍNH NĂNG — FAST APP UPGRADE (0x1d000 + 0x20000, GIỮ NVS)
+  // =========================================================================
+  function appendUpgradeLog(text, cls = "") {
+    const term = $("upgradeTerminal");
+    if (!term) return;
+    const span = document.createElement("div");
+    if (cls) span.className = cls;
+    span.textContent = text;
+    term.appendChild(span);
+    term.scrollTop = term.scrollHeight;
+  }
+
+  function updateUpgradeProgress(pct, written = 0, total = 0) {
+    const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+    if ($("upgradeProgressBar")) $("upgradeProgressBar").style.width = `${safePct}%`;
+    if ($("upgradeProgressPct")) $("upgradeProgressPct").textContent = `${safePct}%`;
+    if (total > 0 && $("upgradeProgressLabel")) {
+      const mbDone = (written / (1024 * 1024)).toFixed(2);
+      const mbTotal = (total / (1024 * 1024)).toFixed(2);
+      $("upgradeProgressLabel").textContent = `Đang nạp gói nâng cấp: ${mbDone} / ${mbTotal} MB`;
+    }
+  }
+
+  async function fetchBinaryUint8(url, label) {
+    appendUpgradeLog(`[HTTP] Đang tải ${label} (${url})...`, "line-info");
+    const resp = await fetch(url, { cache: "no-store" });
+    if (!resp.ok) {
+      throw new Error(`Không tải được ${label} (HTTP ${resp.status}).`);
+    }
+    const buf = await resp.arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function startPcUpgradeFlash() {
+    if (!("serial" in navigator)) {
+      setCallout($("upgradeStatusBanner"), "err", "Trình duyệt không hỗ trợ Web Serial API. Hãy dùng Google Chrome hoặc Microsoft Edge trên máy tính.");
+      return;
+    }
+    if (appState.flashBusy) return;
+
+    appState.flashBusy = true;
+    const btn = $("btnStartPcUpgrade");
+    btn.disabled = true;
+    $("btnStartFlash").disabled = true;
+    setCallout($("upgradeStatusBanner"), "", "");
+    $("upgradeTerminal").textContent = "";
+    updateUpgradeProgress(0);
+    $("upgradeProgressLabel").textContent = "Đang chuẩn bị gói nâng cấp Điều khiển máy tính...";
+
+    let transport = null;
+    try {
+      if (appState.monitorConnected) {
+        appendUpgradeLog("[SERIAL] Tự động ngắt Web Monitor để nhường cổng COM...", "line-warn");
+        await disconnectMonitor();
+      }
+
+      const [otaData, appData] = await Promise.all([
+        fetchBinaryUint8(UPGRADE_OTA_DATA_URL, "ota_data_initial.bin"),
+        fetchBinaryUint8(UPGRADE_PC_APP_URL, "xiaozhi-pc-upgrade-app.bin"),
+      ]);
+      if (appData.byteLength < 100000) {
+        throw new Error("Tệp nâng cấp xiaozhi-pc-upgrade-app.bin không hợp lệ.");
+      }
+      const totalBytes = otaData.byteLength + appData.byteLength;
+      appendUpgradeLog(
+        `[BIN] Sẵn sàng nạp giữ NVS: ota_data (${otaData.byteLength} B @ 0x1d000) + app (${appData.byteLength.toLocaleString("vi-VN")} B @ 0x20000).`,
+        "line-ok"
+      );
+
+      appendUpgradeLog("[LIB] Đang nạp module esptool-js@0.6.1...", "line-info");
+      const esptoolMod = await importEsptoolJs();
+      const ESPLoader = esptoolMod.ESPLoader;
+      const Transport = esptoolMod.Transport;
+      if (!ESPLoader || !Transport) {
+        throw new Error("Module esptool-js thiếu ESPLoader/Transport.");
+      }
+
+      $("upgradeProgressLabel").textContent = "Vui lòng chọn cổng COM của robot (CH343 / ESP32-S3)...";
+      const port = await navigator.serial.requestPort();
+      transport = new Transport(port, true);
+
+      const baudrate = parseInt($("upgradeBaudSelect").value, 10) || 460800;
+      const esploader = new ESPLoader({
+        transport,
+        baudrate,
+        terminal: {
+          clean() {},
+          writeLine(data) {
+            appendUpgradeLog(String(data));
+          },
+          write(data) {
+            const s = String(data).replace(/\r/g, "");
+            if (s.trim()) appendUpgradeLog(s.trimEnd());
+          },
+        },
+      });
+
+      $("upgradeProgressLabel").textContent = "Đang kết nối bootloader ESP32-S3...";
+      const chip = await esploader.main("default_reset");
+      appendUpgradeLog(`[CHIP] Đã nhận diện chip: ${chip}`, "line-ok");
+
+      $("upgradeProgressLabel").textContent = "Đang nạp gói nâng cấp Điều khiển máy tính (giữ nguyên Wi-Fi/NVS)...";
+      await esploader.writeFlash({
+        fileArray: [
+          { data: otaData, address: 0x1d000 },
+          { data: appData, address: 0x20000 },
+        ],
+        flashSize: "16MB",
+        flashMode: "dio",
+        flashFreq: "80m",
+        eraseAll: false,
+        compress: true,
+        reportProgress: (fileIndex, written, total) => {
+          const prevBytes = fileIndex === 1 ? otaData.byteLength : 0;
+          const overallWritten = prevBytes + written;
+          const pct = totalBytes > 0 ? Math.round((overallWritten / totalBytes) * 100) : 0;
+          updateUpgradeProgress(pct, overallWritten, totalBytes);
+        },
+      });
+
+      updateUpgradeProgress(100, totalBytes, totalBytes);
+      $("upgradeProgressLabel").textContent = "Đang khởi động lại robot (hard_reset)...";
+      await esploader.after("hard_reset");
+      appendUpgradeLog("[DONE] Nâng cấp tính năng Điều khiển máy tính thành công! Wi-Fi và cài đặt NVS được giữ nguyên.", "line-ok");
+      $("upgradeProgressLabel").textContent = "Hoàn tất nâng cấp (100%)";
+
+      setCallout(
+        $("upgradeStatusBanner"),
+        "ok",
+        "✅ <b>Nâng cấp thành công!</b> Robot của bạn đã có tính năng <b>Điều khiển máy tính Windows</b> (kèm chống sụt áp Brownout &amp; tự dò IP UDP) mà <b>không mất Wi-Fi hay cài đặt cũ</b>. Tiếp theo, hãy tải gói <b>PC Agent Windows (.zip)</b> ở Bước 2 để chạy trên máy tính!"
+      );
+    } catch (err) {
+      const msg = String(err?.message || err || "Lỗi không xác định");
+      appendUpgradeLog(`[ERROR] ${msg}`, "line-err");
+      $("upgradeProgressLabel").textContent = "Nâng cấp thất bại";
+      const hint0x24 = /0x24|boot mode|timeout|connect/i.test(msg)
+        ? "<br />Gợi ý: Nếu dùng mạch cũ OLED SCL = GPIO 46, giữ nút <b>BOOT</b> + bấm <b>RST</b> (hoặc rút tạm dây SCL) rồi thử lại."
+        : "";
+      setCallout($("upgradeStatusBanner"), "err", `❌ <b>Nâng cấp thất bại:</b> ${esc(msg)}${hint0x24}`);
+    } finally {
+      if (transport) {
+        await transport.disconnect().catch(() => {});
+      }
+      appState.flashBusy = false;
+      btn.disabled = !("serial" in navigator);
+      $("btnStartFlash").disabled = !("serial" in navigator);
     }
   }
 
@@ -2469,6 +2624,19 @@
       $("flashProgressLabel").textContent = "Sẵn sàng nạp firmware";
       setCallout($("flashStatusBanner"), "", "");
     });
+
+    // Tab Nâng cấp tính năng
+    if ($("btnStartPcUpgrade")) {
+      $("btnStartPcUpgrade").addEventListener("click", startPcUpgradeFlash);
+    }
+    if ($("btnClearUpgradeLog")) {
+      $("btnClearUpgradeLog").addEventListener("click", () => {
+        $("upgradeTerminal").textContent = "Chờ thao tác nạp gói nâng cấp Điều khiển máy tính...";
+        updateUpgradeProgress(0);
+        $("upgradeProgressLabel").textContent = "Sẵn sàng nâng cấp tính năng Điều khiển máy tính";
+        setCallout($("upgradeStatusBanner"), "", "");
+      });
+    }
 
     // Tab 4: Web Monitor & Diagnostics
     renderDiagnostics();

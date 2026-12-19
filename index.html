@@ -23,6 +23,7 @@
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="docs">📚 Tài liệu</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">☁️ Kích hoạt MCP</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flasher">⚡ Nạp Firmware</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="upgrades">🚀 Nâng cấp</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="monitor">🩺 Chẩn đoán</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="studio">👀 Kho Mắt</button>
       </nav>
@@ -895,7 +896,96 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 5: CHẨN ĐOÁN SERIAL & WEB MONITOR (F15)               -->
+    <!-- TAB 5: NÂNG CẤP TÍNH NĂNG (ĐIỀU KHIỂN MÁY TÍNH WINDOWS)   -->
+    <!-- ========================================================= -->
+    <section id="tab-upgrades" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>
+          <span>🚀 Nâng Cấp Tính Năng Robot (Giữ Nguyên Wi-Fi &amp; Cài Đặt)</span>
+          <span class="badge ok">An toàn NVS • Nạp nhanh ~25 giây</span>
+        </h2>
+
+        <div id="upgradeSerialWarn" class="callout err hidden">
+          ⚠️ Trình duyệt hiện tại không hỗ trợ <b>Web Serial API</b> (<code>navigator.serial</code>). Vui lòng mở trang bằng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> trên máy tính để nạp nâng cấp cho robot.
+        </div>
+
+        <div class="callout info">
+          <b>💡 Khác gì so với Tab "⚡ Nạp Firmware"?</b>
+          Tab <b>🚀 Nâng cấp</b> chỉ nạp phần mềm ứng dụng mới vào phân vùng <code>0x20000</code> (và <code>0x1d000</code>), <b>KHÔNG ghi đè phân vùng NVS (<code>0x9000</code>)</b> — nên robot của bạn <b>giữ nguyên 100% Wi-Fi đã lưu, chân GPIO, tinh chỉnh động cơ, kiểu mắt và bộ nhớ AI</b>.
+        </div>
+
+        <!-- GÓI NÂNG CẤP #1: ĐIỀU KHIỂN MÁY TÍNH WINDOWS -->
+        <div class="card-sub" style="margin-top: 14px; border: 1.5px solid #3b82f6;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="font-size:1.1rem;margin:0;">💻 Gói Nâng Cấp: Điều Khiển Máy Tính Windows (PC AI Agent)</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge ok">Miễn phí 0đ</span>
+              <span class="badge">Xuyên mọi Wi-Fi (Cloud Relay + LAN UDP)</span>
+              <span class="badge">Kèm chống sụt áp Brownout</span>
+            </div>
+          </div>
+
+          <p class="muted small" style="margin-bottom:12px;">
+            Biến robot XiaoZhi thành trợ lý điều khiển máy tính Windows bằng giọng nói tiếng Việt — hoạt động độc lập (tắt máy tính robot vẫn dùng bình thường 100%, bật máy tính lên là tự kết nối).
+          </p>
+
+          <ul class="guide-list" style="margin-bottom:14px;">
+            <li><b>Mở &amp; đóng ứng dụng tức thì (&lt;0.5s):</b> Zalo, Chrome (nhiều tài khoản), YouTube, Shopee, Facebook, Messenger, Word, Excel, VS Code, SolidWorks, AutoCAD, MATLAB, Cốc Cốc...</li>
+            <li><b>Tìm kiếm &amp; thao tác màn hình:</b> Tìm sản phẩm Shopee, tìm video YouTube, tạm dừng/cuộn trang, nhắn tin Zalo tiếng Việt có dấu, xem màn hình &amp; click chuột thông minh bằng Gemini Vision miễn phí.</li>
+            <li><b>Điều khiển nguồn máy tính:</b> Khóa màn hình, ngủ (Sleep), tắt/khởi động lại máy tính hoặc bật nguồn Wake-on-LAN.</li>
+            <li><b>Tích hợp sẵn cải tiến mới nhất:</b> Tự dò IP PC qua UDP <code>8766</code>, Cloud Relay xuyên mọi router Wi-Fi qua Render, và tối ưu chống reset Brownout khi gọi <code>"Hi Lily"</code> (Wi-Fi TX 13 dBm + soft-ramp loa 30ms).</li>
+          </ul>
+
+          <div class="grid2">
+            <div class="card-sub">
+              <h4>Bước 1: Nạp nâng cấp vào Robot qua cáp USB</h4>
+              <label class="field-label" for="upgradeBaudSelect">Tốc độ Baudrate nạp USB</label>
+              <select id="upgradeBaudSelect">
+                <option value="460800" selected>460800 bps (Nhanh ~25 giây, mặc định)</option>
+                <option value="115200">115200 bps (An toàn nếu cáp USB kém)</option>
+              </select>
+              <div class="muted small" style="margin-top:8px;">
+                Gói nạp: <code>0x1d000</code> (<code>ota_data_initial.bin</code>) + <code>0x20000</code> (<code>xiaozhi-pc-upgrade-app.bin</code>, ~2.85 MB) — giữ nguyên Wi-Fi &amp; NVS.
+              </div>
+              <div class="btn-row" style="margin-top:12px;">
+                <button type="button" class="btn primary" id="btnStartPcUpgrade">🚀 Nạp Nâng Cấp Điều Khiển PC</button>
+                <button type="button" class="btn sm" id="btnClearUpgradeLog">🧹 Xóa log</button>
+              </div>
+            </div>
+
+            <div class="card-sub">
+              <h4>Bước 2: Cài phần mềm PC Agent trên máy tính Windows</h4>
+              <p class="muted small" style="margin-top:4px;">
+                Sau khi nạp xong cho robot, tải gói PC Agent bên dưới giải nén trên máy tính Windows để nhận lệnh từ robot:
+              </p>
+              <ol class="guide-list" style="margin-top:6px;">
+                <li>Cài <b>Python 3.10+</b> rồi mở <code>cmd</code> chạy: <code>pip install pillow websockets</code></li>
+                <li><i>(Tùy chọn AI nhìn màn hình)</i>: lấy API Key miễn phí tại <code>aistudio.google.com/apikey</code> dán vào <code>pc_agent_config.json</code>.</li>
+                <li>Chạy <code>CHAY_DIEU_KHIEN_PC.bat</code> (bấm Allow nếu Firewall hỏi) → nói với robot <b>"Mở Zalo trên máy tính"</b>!</li>
+              </ol>
+              <div class="btn-row" style="margin-top:12px;">
+                <a class="btn primary" href="./downloads/KienInvent-PC-Agent-v1.zip" download>📥 Tải gói PC Agent Windows (.zip)</a>
+                <button type="button" class="btn sm" data-jump-tab="mcp">☁️ Kích hoạt MCP Cloud</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-label="Tiến trình nạp nâng cấp" style="margin-top:14px;">
+            <div id="upgradeProgressBar" class="progress-bar"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="upgradeProgressLabel">Sẵn sàng nâng cấp tính năng Điều khiển máy tính</span>
+            <span id="upgradeProgressPct">0%</span>
+          </div>
+
+          <div id="upgradeStatusBanner" class="callout hidden"></div>
+          <div id="upgradeTerminal" class="terminal" aria-live="polite">Chờ thao tác nạp gói nâng cấp Điều khiển máy tính...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: CHẨN ĐOÁN SERIAL & WEB MONITOR (F15)               -->
     <!-- ========================================================= -->
     <section id="tab-monitor" class="panel" role="tabpanel">
       <div class="card">
