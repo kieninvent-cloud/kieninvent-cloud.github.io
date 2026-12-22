@@ -15,7 +15,9 @@
   <meta property="og:title" content="Kiên Invent — Robot AI Tự Hành XiaoZhi ESP32-S3" />
   <meta property="og:description" content="Robot AI Tự Hành XiaoZhi ESP32-S3 nghe hiểu tiếng Việt, 0đ phí duy trì, tự hành chống rơi bàn, 5 kiểu mắt × 49 biểu cảm, nhạc ZingMP3 &amp; Radio VOV." />
   <meta property="og:url" content="https://kieninvent-cloud.github.io/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://kieninvent-cloud.github.io/assets/robot-kien-invent.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kieninvent-cloud.github.io/assets/robot-kien-invent.jpg" />
   <meta name="twitter:title" content="Kiên Invent — Robot AI Tự Hành XiaoZhi ESP32-S3" />
   <meta name="twitter:description" content="Robot AI Tự Hành XiaoZhi ESP32-S3 nghe hiểu tiếng Việt, 0đ phí duy trì, Web Flasher &amp; Tài liệu hậu mãi." />
   <script type="application/ld+json">
@@ -31,6 +33,7 @@
       {
         "@type": "Product",
         "name": "Robot AI Tự Hành XiaoZhi ESP32-S3 (Bản Hoàn Thiện)",
+        "image": "https://kieninvent-cloud.github.io/assets/robot-kien-invent.jpg",
         "brand": { "@type": "Brand", "name": "Kiên Invent" },
         "description": "Robot AI Tự Hành XiaoZhi ESP32-S3 (N16R8) nghe hiểu tiếng Việt, 0đ phí duy trì hàng tháng, tự hành 2WD chống rơi mép bàn, 5 kiểu mắt × 49 biểu cảm OLED, phát nhạc ZingMP3 & Radio VOV.",
         "offers": {
@@ -121,9 +124,14 @@
 
         <div class="product-featured" style="margin-top: 12px;">
           <div>
+            <div class="product-photo-wrap">
+              <img src="./assets/robot-kien-invent.jpg" alt="Robot AI Tự Hành XiaoZhi ESP32-S3 Kiên Invent (Bản Hoàn Thiện)" loading="eager" />
+              <span class="product-photo-caption">🤖 Ảnh thực tế Robot AI Kiên Invent • ESP32-S3</span>
+            </div>
+
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <span class="badge">Phiên bản tiêu chuẩn</span>
-              <span class="badge ok">Cài sẵn Firmware + 27 công cụ MCP</span>
+              <span class="badge ok">Cài sẵn Firmware + 29 công cụ MCP</span>
             </div>
             <h3 style="font-size:1.22rem;margin-bottom:6px;">Robot AI Tự Hành XiaoZhi ESP32-S3 (Hoàn Thiện)</h3>
             <p class="muted small" style="margin-bottom:14px;">
@@ -303,52 +311,125 @@
             </div>
           </article>
 
-          <!-- DOC 2: BẮT ĐẦU NHANH (SETUP KHI MUA VỀ) -->
+          <!-- DOC 2: BẮT ĐẦU NHANH (SETUP KHI MUA VỀ — HÌNH ẢNH TRỰC QUAN) -->
           <article id="doc-quickstart" class="card doc-article" data-doc-title="Bắt đầu nhanh (Setup)">
-            <h2>🚀 Bắt đầu nhanh — Cách kết nối &amp; Setup khi mua về</h2>
+            <h2>🚀 Bắt đầu nhanh — Hướng dẫn Setup Robot khi mới mua về</h2>
             <p class="muted">
-              Bạn cần chuẩn bị: <b>robot hoàn thiện</b>, <b>điện thoại</b>, và mạng <b>Wi-Fi nhà dùng sóng 2.4 GHz</b> kèm mật khẩu.
+              Chỉ mất <b>3–5 phút</b> để kết nối Wi-Fi, kích hoạt AI trên <code>xiaozhi.me</code> và mở khóa 29 công cụ Việt Nam 0đ.
+              Bấm vào bất kỳ hình minh họa nào bên dưới để <b>phóng to xem rõ</b>.
             </p>
 
             <h3>Bước 1: Cấp nguồn &amp; Kiểm tra khởi động</h3>
             <ul class="guide-list">
-              <li>Cấp nguồn qua cổng <b>Type-C (5V 2A)</b> hoặc bật công tắc pin Lithium <b>18350</b> tích hợp.</li>
-              <li>Robot bản hoàn thiện đã được nạp sẵn firmware mới nhất. Nếu màn hình OLED sáng hiện chữ/mắt robot thì <b>bỏ qua bước nạp firmware</b> và sang Bước 2.</li>
-              <li>(Chỉ khi cần nạp lại phần mềm: mở Tab <b>⚡ Nạp Firmware</b> trên Chrome/Edge máy tính và cắm cáp USB-C truyền dữ liệu).</li>
+              <li>Bật công tắc nguồn pin tích hợp (hoặc cắm cáp <b>Type-C 5V 2A</b> để vừa sạc vừa chạy).</li>
+              <li>Robot bản hoàn thiện đã được <b>nạp sẵn firmware mới nhất</b> từ Kiên Invent — khi màn hình sáng mắt/chữ thì <b>bỏ qua bước nạp firmware</b> và sang ngay Bước 2.</li>
             </ul>
 
-            <h3>Bước 2: Kết nối robot với Wi-Fi nhà (bắt buộc)</h3>
-            <ul class="guide-list">
-              <li>Khi chưa có Wi-Fi (hoặc quá 60 giây không kết nối được, hoặc bấm giữ nút <code>BOOT</code> lúc vừa bật), robot tự phát một mạng Wi-Fi cấu hình tên <code>kieninvent-XXXX</code> (4 ký tự cuối khác nhau ở mỗi máy).</li>
-              <li>Dùng điện thoại vào Cài đặt Wi-Fi → kết nối vào mạng <code>kieninvent-XXXX</code>.</li>
-              <li>Mở trình duyệt trên điện thoại và truy cập địa chỉ <code>http://192.168.4.1</code>.</li>
-              <li>Chọn đúng mạng <b>Wi-Fi nhà 2.4 GHz</b> trong danh sách, nhập chính xác mật khẩu rồi bấm <b>Kết nối / Lưu</b>. Robot sẽ tự khởi động lại và vào mạng.</li>
-            </ul>
-            <div class="callout warn" style="margin-top:10px;">
-              <b>⚠️ Lưu ý sóng Wi-Fi 5 GHz không dùng được:</b> ESP32-S3 chỉ kết nối được Wi-Fi băng tần <b>2.4 GHz</b>. Nếu modem nhà bạn phát 2 sóng, hãy chọn đúng mạng 2.4 GHz.
+            <h3>Bước 2: Kết nối Robot vào Wi-Fi nhà (băng tần 2.4 GHz)</h3>
+            <ol class="guide-list">
+              <li>Khi chưa có Wi-Fi (hoặc bấm giữ nút <code>BOOT</code> lúc vừa bật), robot tự phát điểm Wi-Fi tên <code>kieninvent-XXXX</code> (VD: <code>kieninvent-7AED</code>).</li>
+              <li>Mở <b>Cài đặt → Wi-Fi</b> trên điện thoại và bấm kết nối vào <code>kieninvent-XXXX</code> (mạng không cần mật khẩu).</li>
+              <li>Trang <b>Kiên Invent Robot — Cấu hình Wi-Fi</b> tự bật lên (nếu chưa tự mở, vào trình duyệt gõ <code>http://192.168.4.1</code>).</li>
+              <li>Chọn đúng mạng <b>Wi-Fi nhà 2.4 GHz</b> trong danh sách → nhập chính xác mật khẩu → bấm <b>Kết nối Wi-Fi</b>. Khi thấy dấu tích xanh <b>"Đã lưu cấu hình — Thiết bị sắp kết nối lại"</b> là thành công!</li>
+            </ol>
+
+            <div class="guide-shot-grid cols-3">
+              <figure class="guide-shot phone">
+                <img src="./assets/guides/wifi-1-hotspot.jpg" alt="Bước 2.1: Kết nối Wi-Fi phát ra từ robot kieninvent-XXXX" loading="lazy" />
+                <figcaption><b>1.</b> Vào Cài đặt Wi-Fi điện thoại, chọn mạng <code>kieninvent-XXXX</code>.</figcaption>
+              </figure>
+              <figure class="guide-shot phone">
+                <img src="./assets/guides/wifi-2-select.jpg" alt="Bước 2.2: Chọn Wi-Fi nhà 2.4GHz và nhập mật khẩu trên trang Kiên Invent Robot" loading="lazy" />
+                <figcaption><b>2.</b> Chọn Wi-Fi nhà <b>2.4 GHz</b>, nhập mật khẩu và bấm <b>Kết nối Wi-Fi</b>.</figcaption>
+              </figure>
+              <figure class="guide-shot phone">
+                <img src="./assets/guides/wifi-3-done.jpg" alt="Bước 2.3: Đã lưu cấu hình Wi-Fi thành công" loading="lazy" />
+                <figcaption><b>3.</b> Báo <b>Đã lưu cấu hình</b> — robot tự khởi động lại và vào mạng.</figcaption>
+              </figure>
             </div>
 
-            <h3>Bước 3: Kích hoạt trợ lý trên xiaozhi.me</h3>
-            <ul class="guide-list">
-              <li>Sau khi vào được Wi-Fi, robot sẽ đọc ra loa và hiển thị trên màn hình OLED <b>mã xác thực 6 số</b>.</li>
-              <li>Đăng nhập tài khoản tại <a href="https://xiaozhi.me" target="_blank" rel="noopener noreferrer">xiaozhi.me</a> → vào mục <b>Thiết bị (Devices)</b> → bấm <b>Thêm thiết bị</b> → nhập mã 6 số đó.</li>
-              <li>Trong phần cài đặt trợ lý trên <code>xiaozhi.me</code>: chọn ngôn ngữ <b>Tiếng Việt</b>, chọn giọng nói yêu thích, và dán 1 trong 2 mẫu tại mục <b>Vai trò &amp; Tính cách AI</b> vào ô <i>Mô tả vai trò (Role / System Prompt)</i> rồi bấm <b>Lưu</b>.</li>
-            </ul>
+            <div class="callout warn" style="margin-top:6px;">
+              <b>⚠️ Lưu ý quan trọng:</b> ESP32-S3 chỉ hỗ trợ Wi-Fi <b>2.4 GHz</b> (không thấy mạng 5 GHz). Nếu kết nối xong robot vẫn chưa vào mạng, hãy kiểm tra lại mật khẩu Wi-Fi đã nhập đúng chữ hoa/thường chưa.
+            </div>
 
-            <h3>Bước 4: Kích hoạt 27 công cụ AI Việt Nam (MCP 0đ)</h3>
-            <ul class="guide-list">
-              <li>Ngay trong trang cấu hình thiết bị trên <code>xiaozhi.me</code>, mở mục <b>Điểm cuối MCP (MCP Endpoint)</b> → sao chép toàn bộ đường dẫn dạng <code>wss://api.xiaozhi.me/mcp/?token=...</code>.</li>
-              <li>Mở Tab <b>☁️ Kích hoạt MCP</b> trên cổng này → điền tên/biệt danh robot → dán đường dẫn MCP → bấm <b>Gửi yêu cầu kích hoạt</b> để Kiên Invent duyệt kết nối 27 công cụ miễn phí.</li>
-            </ul>
-            <div class="btn-row" style="margin-top:10px;">
+            <h3>Bước 3: Đăng nhập xiaozhi.me &amp; Thêm thiết bị (Mã 6 số)</h3>
+            <ol class="guide-list">
+              <li>Sau khi vào Wi-Fi lần đầu, robot sẽ <b>đọc ra loa và hiện trên màn hình mã xác thực 6 số</b>.</li>
+              <li>Mở trang <a href="https://xiaozhi.me" target="_blank" rel="noopener noreferrer"><b>xiaozhi.me</b></a> → đăng nhập bằng tài khoản <b>Google</b> (bấm <i>Cho phép / Continue</i> nếu được hỏi).</li>
+              <li>Vào mục <b>Bảng điều khiển (Console)</b> → chọn <b>Thêm thiết bị (Add Device)</b> → nhập <b>mã 6 số</b> robot vừa đọc rồi bấm <b>Xác nhận</b>.</li>
+            </ol>
+
+            <div class="guide-shot-grid cols-2">
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-1-login.webp" alt="Đăng nhập tài khoản trên xiaozhi.me" loading="lazy" />
+                <figcaption><b>1.</b> Truy cập <code>xiaozhi.me</code> và chọn đăng nhập nhanh bằng tài khoản Google.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-2-google.webp" alt="Xác nhận quyền đăng nhập Google" loading="lazy" />
+                <figcaption><b>2.</b> Bấm <b>Tiếp tục / Cho phép</b> để liên kết tài khoản Google.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-3-add-device.webp" alt="Bấm Thêm thiết bị trên bảng điều khiển xiaozhi.me" loading="lazy" />
+                <figcaption><b>3.</b> Chọn trợ lý của bạn và bấm <b>Thêm thiết bị</b>.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-4-enter-code.webp" alt="Nhập mã xác thực 6 số từ robot" loading="lazy" />
+                <figcaption><b>4.</b> Nhập đúng <b>mã 6 số</b> trên màn hình/loa robot và bấm Xác nhận.</figcaption>
+              </figure>
+            </div>
+
+            <h3>Bước 4: Cấu hình Vai trò, Giọng nói &amp; Mô hình AI</h3>
+            <ol class="guide-list">
+              <li>Bấm vào nút <b>Cấu hình vai trò (Configure Role)</b> ngay trên thẻ trợ lý của bạn.</li>
+              <li>Chọn ngôn ngữ <b>Tiếng Việt</b>, chọn giọng nói bạn thích và chọn mô hình AI (khuyên dùng <b>DeepSeek / Qwen</b> để trả lời tự nhiên và gọi công cụ chuẩn).</li>
+              <li>Sao chép 1 trong 2 bộ tính cách mẫu (<b>Ly Ly</b> hoặc <b>Mắm Tôm</b>) ở mục <b>Vai trò &amp; Tính cách AI</b> dán vào ô <i>Giới thiệu vai trò</i> rồi bấm <b>Lưu cài đặt</b>.</li>
+            </ol>
+
+            <div class="guide-shot-grid cols-3">
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-5-open-config.webp" alt="Mở phần cấu hình vai trò trợ lý" loading="lazy" />
+                <figcaption><b>1.</b> Bấm <b>Cấu hình vai trò</b> trên thẻ trợ lý.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-6-role-voice.webp" alt="Cài đặt tên, giọng nói và mô tả vai trò tính cách" loading="lazy" />
+                <figcaption><b>2.</b> Đặt tên, chọn giọng tiếng Việt và dán Prompt tính cách.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-7-model.webp" alt="Chọn mô hình ngôn ngữ AI trên xiaozhi.me" loading="lazy" />
+                <figcaption><b>3.</b> Chọn mô hình AI mạnh và bấm <b>Lưu</b>.</figcaption>
+              </figure>
+            </div>
+
+            <h3>Bước 5: Thêm 29 công cụ MCP tra cứu Việt Nam (0đ)</h3>
+            <ol class="guide-list">
+              <li>Trong trang cấu hình trợ lý trên <code>xiaozhi.me</code>, kéo xuống mục <b>Điểm cuối MCP (MCP Endpoint)</b> → bấm <b>Sao chép</b> toàn bộ đường dẫn dạng <code>wss://api.xiaozhi.me/mcp/?token=...</code>.</li>
+              <li>Mở Tab <b>☁️ Kích hoạt MCP</b> trên trang web Kiên Invent này → điền tên/biệt danh robot → dán đường dẫn MCP vừa sao chép → bấm <b>Gửi yêu cầu kích hoạt</b> để Kiên Invent duyệt miễn phí (mở khóa thời tiết, giá vàng, xăng dầu, lịch âm, xổ số, nối từ, điều khiển PC...).</li>
+            </ol>
+
+            <div class="guide-shot-grid cols-3">
+              <figure class="guide-shot">
+                <img src="./assets/guides/xz-8-mcp-endpoint.webp" alt="Lấy đường dẫn Điểm cuối MCP trên xiaozhi.me" loading="lazy" />
+                <figcaption><b>1.</b> Sao chép đường dẫn <b>Điểm cuối MCP</b> (<code>wss://...</code>) trên <code>xiaozhi.me</code>.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/mcp-1-guide.png" alt="Hướng dẫn kích hoạt MCP trên cổng Kiên Invent" loading="lazy" />
+                <figcaption><b>2.</b> Bấm nút <b>Mở Tab Kích hoạt MCP</b> ngay trên cổng Kiên Invent.</figcaption>
+              </figure>
+              <figure class="guide-shot">
+                <img src="./assets/guides/mcp-2-form.png" alt="Điền biểu mẫu Gửi Yêu Cầu Kích Hoạt MCP Cho Robot" loading="lazy" />
+                <figcaption><b>3.</b> Điền tên robot, dán URL MCP và bấm <b>Gửi yêu cầu kích hoạt</b>.</figcaption>
+              </figure>
+            </div>
+
+            <div class="btn-row" style="margin-top:8px;">
               <button type="button" class="btn sm primary" id="btnGoMcpTab">☁️ Mở Tab Kích hoạt MCP</button>
-              <button type="button" class="btn sm" data-jump-doc="personas">🎭 Lấy mẫu Vai trò tính cách</button>
+              <button type="button" class="btn sm" data-jump-doc="personas">🎭 Lấy mẫu Vai trò tính cách (Ly Ly / Mắm Tôm)</button>
             </div>
 
-            <h3>Bước 5: Nói câu đầu tiên</h3>
+            <h3>Bước 6: Nói câu đầu tiên &amp; Trải nghiệm</h3>
             <p class="small">
               Gọi từ đánh thức <code>"Hi Lily"</code> (hoặc chạm 1 lần vào cảm biến <code>TTP223</code> / bấm nút <code>BOOT</code>), chờ robot đáp rồi thử hỏi:
-              <i>"Hôm nay thời tiết thế nào?"</i>, <i>"Mở VOV Giao thông Hà Nội"</i> hoặc <i>"Mở bài Sóng Gió"</i>.
+              <i>"Hôm nay thời tiết thế nào?"</i>, <i>"Giá vàng hôm nay bao nhiêu?"</i>, <i>"Mở VOV Giao thông Hà Nội"</i> hoặc <i>"Mở bài Sóng Gió"</i>.
             </p>
 
             <div class="doc-pager">
@@ -935,90 +1016,106 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 5: NÂNG CẤP TÍNH NĂNG (ĐIỀU KHIỂN MÁY TÍNH WINDOWS)   -->
+    <!-- TAB 5: NÂNG CẤP TÍNH NĂNG — ĐIỀU KHIỂN PC (KHÔNG NẠP CODE) -->
     <!-- ========================================================= -->
     <section id="tab-upgrades" class="panel" role="tabpanel">
       <div class="card">
         <h2>
-          <span>🚀 Nâng Cấp Tính Năng Robot (Giữ Nguyên Wi-Fi &amp; Cài Đặt)</span>
-          <span class="badge ok">An toàn NVS • Nạp nhanh ~25 giây</span>
+          <span>🚀 Nâng Cấp Điều Khiển Máy Tính Windows (PC AI Agent)</span>
+          <span class="badge ok">KHÔNG cần nạp code • Miễn phí 0đ</span>
         </h2>
 
-        <div id="upgradeSerialWarn" class="callout err hidden">
-          ⚠️ Trình duyệt hiện tại không hỗ trợ <b>Web Serial API</b> (<code>navigator.serial</code>). Vui lòng mở trang bằng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> trên máy tính để nạp nâng cấp cho robot.
+        <div class="callout ok">
+          <b>🎉 Không cần cắm cáp USB — Không cần nạp lại firmware cho Robot!</b>
+          Tính năng điều khiển máy tính chạy trực tiếp qua <b>Cloud MCP Hub Kiên Invent</b> (xuyên mọi mạng Wi-Fi, hoạt động trên cả robot firmware Kiên Invent lẫn bất kỳ robot XiaoZhi nào đã kết nối MCP của shop). Mỗi khách hàng có <b>mã bảo mật riêng (<code>pc_...</code>)</b> cách ly tuyệt đối.
         </div>
 
-        <div class="callout info">
-          <b>💡 Khác gì so với Tab "⚡ Nạp Firmware"?</b>
-          Tab <b>🚀 Nâng cấp</b> chỉ nạp phần mềm ứng dụng mới vào phân vùng <code>0x20000</code> (và <code>0x1d000</code>), <b>KHÔNG ghi đè phân vùng NVS (<code>0x9000</code>)</b> — nên robot của bạn <b>giữ nguyên 100% Wi-Fi đã lưu, chân GPIO, tinh chỉnh động cơ, kiểu mắt và bộ nhớ AI</b>.
-        </div>
-
-        <!-- GÓI NÂNG CẤP #1: ĐIỀU KHIỂN MÁY TÍNH WINDOWS -->
         <div class="card-sub" style="margin-top: 14px; border: 1.5px solid #3b82f6;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-            <h3 style="font-size:1.1rem;margin:0;">💻 Gói Nâng Cấp: Điều Khiển Máy Tính Windows (PC AI Agent)</h3>
+            <h3 style="font-size:1.1rem;margin:0;">💻 Robot làm được gì trên máy tính Windows của bạn?</h3>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <span class="badge ok">Miễn phí 0đ</span>
-              <span class="badge">Xuyên mọi Wi-Fi (Cloud Relay + LAN UDP)</span>
-              <span class="badge">Kèm chống sụt áp Brownout</span>
+              <span class="badge ok">Phản hồi &lt;0.5s</span>
+              <span class="badge">Xuyên mọi Wi-Fi / 4G</span>
+              <span class="badge">Bảo mật token riêng</span>
             </div>
           </div>
-
-          <p class="muted small" style="margin-bottom:12px;">
-            Biến robot XiaoZhi thành trợ lý điều khiển máy tính Windows bằng giọng nói tiếng Việt — hoạt động độc lập (tắt máy tính robot vẫn dùng bình thường 100%, bật máy tính lên là tự kết nối).
-          </p>
-
-          <ul class="guide-list" style="margin-bottom:14px;">
-            <li><b>Mở &amp; đóng ứng dụng tức thì (&lt;0.5s):</b> Zalo, Chrome (nhiều tài khoản), YouTube, Shopee, Facebook, Messenger, Word, Excel, VS Code, SolidWorks, AutoCAD, MATLAB, Cốc Cốc...</li>
-            <li><b>Tìm kiếm &amp; thao tác màn hình:</b> Tìm sản phẩm Shopee, tìm video YouTube, tạm dừng/cuộn trang, nhắn tin Zalo tiếng Việt có dấu, xem màn hình &amp; click chuột thông minh bằng Gemini Vision miễn phí.</li>
-            <li><b>Điều khiển nguồn máy tính:</b> Khóa màn hình, ngủ (Sleep), tắt/khởi động lại máy tính hoặc bật nguồn Wake-on-LAN.</li>
-            <li><b>Tích hợp sẵn các bản cập nhật mới nhất:</b> Tab <b>💬 Chat AI trực tiếp</b> trên Web Robot (<code>robot.local</code>, nhắn tin 2 chiều &amp; đồng bộ hội thoại giọng nói), tự dò IP PC qua UDP <code>8766</code>, Cloud Relay xuyên mọi router Wi-Fi, và chống reset Brownout khi gọi <code>"Hi Lily"</code> (Wi-Fi TX 13 dBm + soft-ramp loa 30ms).</li>
+          <ul class="guide-list" style="margin-bottom:4px;">
+            <li><b>Mở &amp; đóng ứng dụng tức thì:</b> Zalo, Chrome (nhiều tài khoản), YouTube, Shopee, Facebook, Messenger, Word, Excel, VS Code, CapCut, SolidWorks, AutoCAD...</li>
+            <li><b>Tìm kiếm &amp; thao tác màn hình thông minh:</b> Tìm đồ trên Shopee, tìm &amp; phát video YouTube, tạm dừng/cuộn trang, nhắn tin Zalo tiếng Việt có dấu, đọc nội dung màn hình &amp; tự click chuột bằng <b>Gemini Vision miễn phí</b>.</li>
+            <li><b>Điều khiển nguồn máy tính:</b> Khóa màn hình (Lock), đưa về chế độ ngủ (Sleep), tắt/khởi động lại máy tính từ xa bằng giọng nói.</li>
           </ul>
+        </div>
 
-          <div class="grid2">
-            <div class="card-sub">
-              <h4>Bước 1: Nạp nâng cấp vào Robot qua cáp USB</h4>
-              <label class="field-label" for="upgradeBaudSelect">Tốc độ Baudrate nạp USB</label>
-              <select id="upgradeBaudSelect">
-                <option value="460800" selected>460800 bps (Nhanh ~25 giây, mặc định)</option>
-                <option value="115200">115200 bps (An toàn nếu cáp USB kém)</option>
-              </select>
-              <div class="muted small" style="margin-top:8px;">
-                Gói nạp: <code>0x1d000</code> (<code>ota_data_initial.bin</code>) + <code>0x20000</code> (<code>xiaozhi-pc-upgrade-app.bin</code>, ~2.85 MB) — giữ nguyên Wi-Fi &amp; NVS.
-              </div>
-              <div class="btn-row" style="margin-top:12px;">
-                <button type="button" class="btn primary" id="btnStartPcUpgrade">🚀 Nạp Nâng Cấp Điều Khiển PC</button>
-                <button type="button" class="btn sm" id="btnClearUpgradeLog">🧹 Xóa log</button>
-              </div>
-            </div>
-
-            <div class="card-sub">
-              <h4>Bước 2: Cài phần mềm PC Agent trên máy tính Windows</h4>
-              <p class="muted small" style="margin-top:4px;">
-                Sau khi nạp xong cho robot, tải gói PC Agent bên dưới giải nén trên máy tính Windows để nhận lệnh từ robot:
-              </p>
-              <ol class="guide-list" style="margin-top:6px;">
-                <li>Cài <b>Python 3.10+</b> rồi mở <code>cmd</code> chạy: <code>pip install pillow websockets</code></li>
-                <li><i>(Tùy chọn AI nhìn màn hình)</i>: lấy API Key miễn phí tại <code>aistudio.google.com/apikey</code> dán vào <code>pc_agent_config.json</code>.</li>
-                <li>Chạy <code>CHAY_DIEU_KHIEN_PC.bat</code> (bấm Allow nếu Firewall hỏi) → nói với robot <b>"Mở Zalo trên máy tính"</b>!</li>
-              </ol>
-              <div class="btn-row" style="margin-top:12px;">
-                <a class="btn primary" href="./downloads/KienInvent-PC-Agent-v1.zip" download>📥 Tải gói PC Agent Windows (.zip)</a>
-                <button type="button" class="btn sm" data-jump-tab="mcp">☁️ Kích hoạt MCP Cloud</button>
-              </div>
+        <div class="grid2" style="margin-top: 14px;">
+          <!-- BƯỚC 1 -->
+          <div class="card-sub">
+            <h3>Bước 1: Kết nối MCP &amp; Nhận Mã Bảo Mật PC</h3>
+            <ol class="guide-list" style="margin-top:6px;">
+              <li>Nếu robot chưa kết nối <b>MCP Hub Kiên Invent</b>, bấm sang Tab <b>☁️ Kích hoạt MCP</b> và gửi đường dẫn MCP lấy từ <code>xiaozhi.me</code>.</li>
+              <li>Sau khi Kiên Invent duyệt xong, shop sẽ gửi cho bạn <b>Mã bảo mật PC riêng</b> dạng <code>pc_xxxxxxxxxxxx</code> (mỗi khách 1 mã riêng, tuyệt đối không nhầm máy khác).</li>
+            </ol>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn primary sm" data-jump-tab="mcp">☁️ Mở Tab Kích hoạt MCP</button>
+              <a class="btn sm" href="https://m.me/61597274882843" target="_blank" rel="noopener noreferrer">💬 Nhắn shop lấy Mã PC</a>
             </div>
           </div>
 
-          <div class="progress-wrap" aria-label="Tiến trình nạp nâng cấp" style="margin-top:14px;">
-            <div id="upgradeProgressBar" class="progress-bar"></div>
+          <!-- BƯỚC 2 -->
+          <div class="card-sub">
+            <h3>Bước 2: Tải gói PC Agent về máy tính Windows</h3>
+            <ol class="guide-list" style="margin-top:6px;">
+              <li>Bấm nút bên dưới để tải file <code>KienInvent-PC-Agent-v1.zip</code> về máy tính và giải nén ra một thư mục (VD: <code>D:\KienInvent-PC-Agent</code>).</li>
+              <li>Cài <b>Python 3.10+</b> (nhớ tích ô <i>Add Python to PATH</i> lúc cài) rồi mở <code>cmd</code> chạy 1 lệnh duy nhất:
+                <code>pip install pillow websockets</code>
+              </li>
+            </ol>
+            <div class="btn-row" style="margin-top:10px;">
+              <a class="btn primary" href="./downloads/KienInvent-PC-Agent-v1.zip" download>📥 Tải KienInvent-PC-Agent-v1.zip</a>
+              <a class="btn sm" href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">🐍 Tải Python</a>
+            </div>
           </div>
-          <div class="progress-meta">
-            <span id="upgradeProgressLabel">Sẵn sàng nâng cấp tính năng Điều khiển máy tính</span>
-            <span id="upgradeProgressPct">0%</span>
+        </div>
+
+        <!-- BƯỚC 3: HƯỚNG DẪN LẤY API GEMINI FREE -->
+        <div class="card-sub" style="margin-top: 14px;">
+          <h3>Bước 3: Lấy API Key Gemini Miễn Phí (0đ — không cần thẻ ngân hàng)</h3>
+          <p class="muted small" style="margin-top:4px;">
+            API Key Gemini giúp PC Agent <b>nhìn hiểu nội dung màn hình</b> để bấm đúng nút, chọn đúng video YouTube/Shopee theo lời bạn nói (hoàn toàn miễn phí trên Google AI Studio):
+          </p>
+          <ol class="guide-list" style="margin-top:8px;">
+            <li>Truy cập <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"><b>https://aistudio.google.com/app/apikey</b></a> và đăng nhập bằng tài khoản <b>Gmail / Google</b> của bạn.</li>
+            <li>Bấm nút màu xanh <b>Create API key (Tạo khóa API)</b> ở góc trên bên phải.</li>
+            <li>Chọn <b>Create API key in new project</b> (hoặc chọn 1 project sẵn có như <i>Default Gemini Project</i>) — chú ý dùng gói <b>Free tier (Miễn phí)</b>, <b>KHÔNG</b> cần bấm "Set up billing" hay nhập thẻ tín dụng.</li>
+            <li>Bấm biểu tượng <b>Copy</b> để sao chép chuỗi khóa bắt đầu bằng <code>AIzaSy...</code>.</li>
+          </ol>
+          <div class="btn-row" style="margin-top:10px;">
+            <a class="btn primary sm" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">🔑 Mở Google AI Studio lấy API Key miễn phí ↗</a>
+          </div>
+        </div>
+
+        <!-- BƯỚC 4: ĐIỀN MÃ VÀO FILE CONFIG & CHẠY -->
+        <div class="card-sub" style="margin-top: 14px;">
+          <h3>Bước 4: Điền 2 mã vào file <code>pc_agent_config.json</code> &amp; Chạy</h3>
+          <ol class="guide-list" style="margin-top:6px;">
+            <li>Trong thư mục vừa giải nén ở Bước 2, mở file <code>pc_agent_config.json</code> bằng Notepad.</li>
+            <li>Điền <b>Mã bảo mật PC</b> (Bước 1) vào dòng <code>"cloud_token"</code> và dán <b>API Key Gemini</b> (Bước 3) vào dòng <code>"gemini_api_key"</code> như mẫu sau rồi bấm <b>Ctrl + S</b> lưu lại:</li>
+          </ol>
+
+          <pre class="code-snippet" id="pcConfigSample">{
+  "cloud_relay_url": "wss://xiaozhi-robot-server.onrender.com/ws/pc-agent",
+  "cloud_token": "DAN_MA_PC_SHOP_CAP_VAO_DAY",
+  "gemini_api_key": "AIzaSy_DAN_API_KEY_GEMINI_FREE_VAO_DAY",
+  "gemini_model": "gemini-2.5-flash"
+}</pre>
+
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn sm" id="btnCopyPcConfig">📋 Copy mẫu pc_agent_config.json</button>
           </div>
 
-          <div id="upgradeStatusBanner" class="callout hidden"></div>
-          <div id="upgradeTerminal" class="terminal" aria-live="polite">Chờ thao tác nạp gói nâng cấp Điều khiển máy tính...</div>
+          <ol class="guide-list" start="3" style="margin-top:10px;">
+            <li>Nhấp đúp chạy file <code>CHAY_DIEU_KHIEN_PC.bat</code> (bấm <b>Allow / Cho phép</b> nếu Windows Firewall hỏi).</li>
+            <li>Khi màn hình đen hiện dòng <code>[CLOUD-RELAY] Da ket noi thanh cong...</code> là hoàn tất! Thử gọi robot: <b>"Hi Lily, mở YouTube trên máy tính"</b> hoặc <b>"Mở Zalo nhắn tin cho..."</b>.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -1261,6 +1358,12 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- LIGHTBOX PHÓNG TO ẢNH HƯỚNG DẪN -->
+  <div id="imgLightbox" class="img-lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <img id="imgLightboxSrc" src="" alt="" />
+    <div id="imgLightboxCap" class="img-lightbox-cap"></div>
   </div>
 </body>
 </html>

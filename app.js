@@ -2625,16 +2625,37 @@
       setCallout($("flashStatusBanner"), "", "");
     });
 
-    // Tab Nâng cấp tính năng
-    if ($("btnStartPcUpgrade")) {
-      $("btnStartPcUpgrade").addEventListener("click", startPcUpgradeFlash);
+    // Tab Nâng cấp tính năng (Copy mẫu pc_agent_config.json + Lightbox ảnh hướng dẫn)
+    if ($("btnCopyPcConfig")) {
+      $("btnCopyPcConfig").addEventListener("click", async () => {
+        const sample = $("pcConfigSample") ? $("pcConfigSample").textContent : "";
+        if (!sample) return;
+        try {
+          await navigator.clipboard.writeText(sample);
+          $("btnCopyPcConfig").textContent = "✅ Đã copy mẫu pc_agent_config.json!";
+          setTimeout(() => { $("btnCopyPcConfig").textContent = "📋 Copy mẫu pc_agent_config.json"; }, 2200);
+        } catch (e) {
+          $("btnCopyPcConfig").textContent = "⚠️ Hãy bôi đen và Ctrl+C thủ công";
+        }
+      });
     }
-    if ($("btnClearUpgradeLog")) {
-      $("btnClearUpgradeLog").addEventListener("click", () => {
-        $("upgradeTerminal").textContent = "Chờ thao tác nạp gói nâng cấp Điều khiển máy tính...";
-        updateUpgradeProgress(0);
-        $("upgradeProgressLabel").textContent = "Sẵn sàng nâng cấp tính năng Điều khiển máy tính";
-        setCallout($("upgradeStatusBanner"), "", "");
+
+    // Lightbox phóng to ảnh hướng dẫn & ảnh sản phẩm
+    const lb = $("imgLightbox");
+    if (lb) {
+      document.querySelectorAll(".guide-shot img, .product-photo-wrap img").forEach((img) => {
+        img.addEventListener("click", () => {
+          $("imgLightboxSrc").src = img.src;
+          $("imgLightboxSrc").alt = img.alt || "";
+          const fig = img.closest("figure");
+          const cap = fig ? fig.querySelector("figcaption") : null;
+          $("imgLightboxCap").textContent = cap ? cap.textContent : (img.alt || "");
+          lb.classList.remove("hidden");
+        });
+      });
+      lb.addEventListener("click", () => lb.classList.add("hidden"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lb.classList.contains("hidden")) lb.classList.add("hidden");
       });
     }
 
