@@ -198,7 +198,7 @@
         <div class="grid3" style="margin-top:12px;">
           <div class="step-card">
             <div class="step-head"><span class="step-num">1</span><h3>Kết nối Wi-Fi 2.4 GHz</h3></div>
-            <p class="muted small">Bật robot → điện thoại bắt Wi-Fi <code>Xiaozhi-XXXX</code> → mở <code>http://192.168.4.1</code> → chọn Wi-Fi nhà (2.4 GHz) và nhập mật khẩu.</p>
+            <p class="muted small">Bật robot → điện thoại bắt Wi-Fi <code>kieninvent-XXXX</code> → mở <code>http://192.168.4.1</code> → chọn Wi-Fi nhà (2.4 GHz) và nhập mật khẩu.</p>
           </div>
           <div class="step-card">
             <div class="step-head"><span class="step-num">2</span><h3>Kích hoạt trên xiaozhi.me</h3></div>
@@ -319,8 +319,8 @@
 
             <h3>Bước 2: Kết nối robot với Wi-Fi nhà (bắt buộc)</h3>
             <ul class="guide-list">
-              <li>Khi chưa có Wi-Fi (hoặc quá 60 giây không kết nối được, hoặc bấm giữ nút <code>BOOT</code> lúc vừa bật), robot tự phát một mạng Wi-Fi cấu hình tên <code>Xiaozhi-XXXX</code> (4 ký tự cuối khác nhau ở mỗi máy).</li>
-              <li>Dùng điện thoại vào Cài đặt Wi-Fi → kết nối vào mạng <code>Xiaozhi-XXXX</code>.</li>
+              <li>Khi chưa có Wi-Fi (hoặc quá 60 giây không kết nối được, hoặc bấm giữ nút <code>BOOT</code> lúc vừa bật), robot tự phát một mạng Wi-Fi cấu hình tên <code>kieninvent-XXXX</code> (4 ký tự cuối khác nhau ở mỗi máy).</li>
+              <li>Dùng điện thoại vào Cài đặt Wi-Fi → kết nối vào mạng <code>kieninvent-XXXX</code>.</li>
               <li>Mở trình duyệt trên điện thoại và truy cập địa chỉ <code>http://192.168.4.1</code>.</li>
               <li>Chọn đúng mạng <b>Wi-Fi nhà 2.4 GHz</b> trong danh sách, nhập chính xác mật khẩu rồi bấm <b>Kết nối / Lưu</b>. Robot sẽ tự khởi động lại và vào mạng.</li>
             </ul>
@@ -512,7 +512,7 @@
             <h3>Nút BOOT trên board ESP32-S3 (GPIO 0)</h3>
             <ul class="guide-list">
               <li><b>Bấm lúc đang chạy</b>: Tắt mã QR (nếu đang hiện) hoặc Bật/Tắt cuộc trò chuyện.</li>
-              <li><b>Bấm giữ khi vừa cấp nguồn</b>: Đưa robot về chế độ phát Wi-Fi <code>Xiaozhi-XXXX</code> để đổi mạng Wi-Fi mới.</li>
+              <li><b>Bấm giữ khi vừa cấp nguồn</b>: Đưa robot về chế độ phát Wi-Fi <code>kieninvent-XXXX</code> để đổi mạng Wi-Fi mới.</li>
             </ul>
 
             <div class="doc-pager">
@@ -724,7 +724,7 @@
             <h2>🩺 Xử lý sự cố thường gặp</h2>
 
             <h3>1. Không kết nối được Wi-Fi nhà</h3>
-            <p class="small">Kiểm tra chắc chắn mạng nhà bạn là băng tần <b>2.4 GHz</b> (không phải 5 GHz). Bấm giữ nút <code>BOOT</code> khi bật nguồn để robot phát lại Wi-Fi <code>Xiaozhi-XXXX</code>.</p>
+            <p class="small">Kiểm tra chắc chắn mạng nhà bạn là băng tần <b>2.4 GHz</b> (không phải 5 GHz). Bấm giữ nút <code>BOOT</code> khi bật nguồn để robot phát lại Wi-Fi <code>kieninvent-XXXX</code>.</p>
 
             <h3>2. Báo lỗi <code>Wrong boot mode (0x24)</code> khi nạp USB (mạch đời cũ)</h3>
             <p class="small">Mạch đời cũ dùng <code>OLED SCL = GPIO 46</code> (strapping pin). Hãy giữ nút <code>BOOT</code> + bấm <code>RST</code> trước khi bấm nạp (hoặc rút tạm dây SCL ở chân 46 khi nạp).</p>
@@ -873,7 +873,7 @@
         <div class="callout warn">
           <b>⚠️ 2 Lưu ý quan trọng TRƯỚC KHI NẠP:</b>
           <ul class="guide-list" style="margin-top: 6px;">
-            <li><b>1. Ghi đè phân vùng NVS (<code>0x9000</code>):</b> Nạp file firmware gộp 16MB tại địa chỉ <code>0x0</code> sẽ <b>xóa Wi-Fi đã lưu</b> và toàn bộ cấu hình NVS (<code>hw_cfg</code>, <code>motor_cal</code>, <code>ui_cfg</code>, <code>ai_mem</code>). Sau khi nạp xong, robot sẽ phát lại Wi-Fi <code>Xiaozhi-XXXX</code> để bạn cài lại mạng.</li>
+            <li><b>1. Ghi đè phân vùng NVS (<code>0x9000</code>):</b> Nạp file firmware gộp 16MB tại địa chỉ <code>0x0</code> sẽ <b>xóa Wi-Fi đã lưu</b> và toàn bộ cấu hình NVS (<code>hw_cfg</code>, <code>motor_cal</code>, <code>ui_cfg</code>, <code>ai_mem</code>). Sau khi nạp xong, robot sẽ phát lại Wi-Fi <code>kieninvent-XXXX</code> để bạn cài lại mạng.</li>
             <li><b>2. Mạch đời cũ dùng OLED SCL = GPIO 46:</b> Firmware mới mặc định <code>OLED SCL = GPIO 8</code> để tránh lỗi <code>Wrong boot mode (0x24)</code>. Với mạch cũ, nếu nạp báo lỗi <code>0x24</code> hãy giữ nút <code>BOOT</code> + bấm <code>RST</code> (hoặc rút tạm dây SCL chân 46 lúc nạp). Sau khi nạp xong và vào Wi-Fi, mở Web Robot → Tab 5 <b><code>⚙️ Chân GPIO</code></b> → đổi <code>OLED SCL</code> thành <code>46</code>.</li>
           </ul>
         </div>
